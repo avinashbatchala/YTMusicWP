@@ -21,7 +21,7 @@ namespace YTMusicWP
         private static readonly SolidColorBrush _authRedBrush = new SolidColorBrush(Windows.UI.Colors.Red);
 
         // Now Playing visual style (false = Default gradient, true = Apple Music blur)
-        private bool _isAppleMusicStyle;
+        private readonly bool _isAppleMusicStyle = false;
 
         /// <summary>
         /// Toggle Account section between signed-out and signed-in panels
@@ -211,14 +211,6 @@ namespace YTMusicWP
 
                 SettingsPanel.AutoplayToggle.IsOn = SafeGetBool(settings, "Autoplay", true);
                 SettingsPanel.GaplessToggle.IsOn = SafeGetBool(settings, "GaplessPlayback", true);
-                SettingsPanel.AnimatedArtworkToggle.IsOn = Services.AnimatedArtworkService.IsEnabled;
-                if (SettingsPanel.SpotifyCanvasToggle != null)
-                    SettingsPanel.SpotifyCanvasToggle.IsOn = Services.SpotifyCanvas.SpotifyCanvasService.IsEnabled;
-                if (SettingsPanel.SpotifyCanvasPriorityToggle != null)
-                    SettingsPanel.SpotifyCanvasPriorityToggle.IsOn = Services.SpotifyCanvas.SpotifyCanvasService.PreferCanvasFirst;
-                if (SettingsPanel.SpotifySpDcTextBox != null)
-                    SettingsPanel.SpotifySpDcTextBox.Text = Services.SpotifyCanvas.SpotifyCanvasService.SpDc;
-                UpdateSpotifyCanvasStatusUI();
                 SettingsPanel.NormalizeVolumeToggle.IsOn = SafeGetBool(settings, "NormalizeVolume", false);
                 try { if (settings.ContainsKey("ForceSabr")) settings.Remove("ForceSabr"); } catch { }
 
@@ -231,20 +223,6 @@ namespace YTMusicWP
                         NowPlayingMenuDialog.MenuPlaybackSpeedStatus.Text = _playbackSpeeds[_playbackSpeedIndex].ToString("0.0#") + "x";
                     }
                 }
-
-                object styleVal = settings.ContainsKey("NowPlayingStyle") ? settings["NowPlayingStyle"] : null;
-                int npStyle = 0;
-                if (styleVal != null)
-                {
-                    if (styleVal is int) npStyle = (int)styleVal;
-                    else if (styleVal is string) int.TryParse((string)styleVal, out npStyle);
-                }
-                if (SettingsPanel.NowPlayingStyleComboBox != null)
-                {
-                    SettingsPanel.NowPlayingStyleComboBox.SelectedIndex = (npStyle == 1) ? 1 : 0;
-                    SettingsPanel.NowPlayingStyleComboBox.SelectionChanged += NowPlayingStyleComboBox_SelectionChanged;
-                }
-                _isAppleMusicStyle = (npStyle == 1);
 
                 SettingsPanel.LiveTileToggle.IsOn = YTMusicWP.Services.TileService.IsLiveTileEnabled;
                 int tileMode = YTMusicWP.Services.TileService.LiveTileMode;
@@ -299,13 +277,6 @@ namespace YTMusicWP
                 SettingsPanel.AutoplayToggle.Toggled += AutoplayToggle_Toggled;
                 SettingsPanel.GaplessToggle.Toggled += GaplessToggle_Toggled;
                 SettingsPanel.NormalizeVolumeToggle.Toggled += NormalizeVolumeToggle_Toggled;
-                SettingsPanel.AnimatedArtworkToggle.Toggled += AnimatedArtworkToggle_Toggled;
-                if (SettingsPanel.SpotifyCanvasToggle != null)
-                    SettingsPanel.SpotifyCanvasToggle.Toggled += SpotifyCanvasToggle_Toggled;
-                if (SettingsPanel.SpotifyCanvasPriorityToggle != null)
-                    SettingsPanel.SpotifyCanvasPriorityToggle.Toggled += SpotifyCanvasPriorityToggle_Toggled;
-                SettingsPanel.SpotifySaveSpDcClick += SettingsPanel_SpotifySaveSpDcClick;
-                SettingsPanel.SpotifyClearSpDcClick += SettingsPanel_SpotifyClearSpDcClick;
                 SettingsPanel.RegionComboBox.SelectionChanged += RegionComboBox_SelectionChanged;
                 if (SettingsPanel.LanguageComboBox != null)
                     SettingsPanel.LanguageComboBox.SelectionChanged += LanguageComboBox_SelectionChanged;
@@ -480,119 +451,6 @@ namespace YTMusicWP
             ApplicationData.Current.LocalSettings.Values["GaplessPlayback"] = SettingsPanel.GaplessToggle.IsOn;
         }
 
-        private void AnimatedArtworkToggle_Toggled(object sender, RoutedEventArgs e)
-        {
-            Services.AnimatedArtworkService.IsEnabled = SettingsPanel.AnimatedArtworkToggle.IsOn;
-            _artworkLookedUpId = null;
-            UpdateAnimatedArtwork();
-        }
-
-        private void SpotifyCanvasToggle_Toggled(object sender, RoutedEventArgs e)
-        {
-            if (SettingsPanel.SpotifyCanvasToggle == null) return;
-            Services.SpotifyCanvas.SpotifyCanvasService.IsEnabled = SettingsPanel.SpotifyCanvasToggle.IsOn;
-            _artworkLookedUpId = null;
-            UpdateAnimatedArtwork();
-        }
-
-        private void SpotifyCanvasPriorityToggle_Toggled(object sender, RoutedEventArgs e)
-        {
-            if (SettingsPanel.SpotifyCanvasPriorityToggle == null) return;
-            Services.SpotifyCanvas.SpotifyCanvasService.PreferCanvasFirst = SettingsPanel.SpotifyCanvasPriorityToggle.IsOn;
-            _artworkLookedUpId = null;
-            _artworkCanvasFailedId = null;
-            UpdateAnimatedArtwork();
-        }
-
-        private void UpdateSpotifyCanvasStatusUI()
-        {
-            if (SettingsPanel.SpotifyCanvasStatusText == null) return;
-            if (!Services.SpotifyCanvas.SpotifyCanvasService.HasSpDc)
-            {
-                SettingsPanel.SpotifyCanvasStatusText.Text = "Not configured";
-                SettingsPanel.SpotifyCanvasStatusText.Foreground = _authGrayBrush;
-            }
-            else if (Services.SpotifyCanvas.SpotifyCanvasService.IsSpDcInvalid)
-            {
-                SettingsPanel.SpotifyCanvasStatusText.Text = "sp_dc expired or invalid — please update";
-                SettingsPanel.SpotifyCanvasStatusText.Foreground = _authRedBrush;
-            }
-            else
-            {
-                string status = "Connected (sp_dc saved)";
-                if (!string.IsNullOrEmpty(Services.SpotifyCanvas.SpotifyCanvasService.LastStatus))
-                    status += "\n" + Services.SpotifyCanvas.SpotifyCanvasService.LastStatus;
-                SettingsPanel.SpotifyCanvasStatusText.Text = status;
-                SettingsPanel.SpotifyCanvasStatusText.Foreground = _greenBrush;
-            }
-        }
-
-        private async void SettingsPanel_SpotifySaveSpDcClick(object sender, RoutedEventArgs e)
-        {
-            string raw = SettingsPanel.SpotifySpDcTextBox != null ? SettingsPanel.SpotifySpDcTextBox.Text : "";
-            if (string.IsNullOrWhiteSpace(raw))
-            {
-                ShowToast("Please paste a valid sp_dc cookie");
-                return;
-            }
-            if (SettingsPanel.SpotifySaveSpDcBtn != null) SettingsPanel.SpotifySaveSpDcBtn.IsEnabled = false;
-            if (SettingsPanel.SpotifyCanvasStatusText != null)
-            {
-                SettingsPanel.SpotifyCanvasStatusText.Text = "Verifying sp_dc via TLS 1.2...";
-                SettingsPanel.SpotifyCanvasStatusText.Foreground = _authOrangeBrush;
-            }
-            try
-            {
-                bool ok = await Services.SpotifyCanvas.SpotifyCanvasService.ValidateSpDcAsync(raw, System.Threading.CancellationToken.None);
-                if (ok)
-                {
-                    Services.SpotifyCanvas.SpotifyCanvasService.SpDc = raw;
-                    if (SettingsPanel.SpotifySpDcTextBox != null)
-                        SettingsPanel.SpotifySpDcTextBox.Text = Services.SpotifyCanvas.SpotifyCanvasService.SpDc;
-                    await Services.SpotifyCanvas.SpotifyCanvasService.ClearAllCacheAsync();
-                    _artworkLookedUpId = null;
-                    _artworkCanvasFailedId = null;
-                    UpdateSpotifyCanvasStatusUI();
-                    UpdateAnimatedArtwork();
-                    ShowToast("Spotify sp_dc verified!");
-                }
-                else
-                {
-                    if (SettingsPanel.SpotifyCanvasStatusText != null)
-                    {
-                        SettingsPanel.SpotifyCanvasStatusText.Text = "Invalid or expired sp_dc";
-                        SettingsPanel.SpotifyCanvasStatusText.Foreground = _authRedBrush;
-                    }
-                    ShowToast("Invalid or expired sp_dc");
-                }
-            }
-            catch (Exception ex)
-            {
-                if (SettingsPanel.SpotifyCanvasStatusText != null)
-                {
-                    SettingsPanel.SpotifyCanvasStatusText.Text = "Verify error: " + ex.Message;
-                    SettingsPanel.SpotifyCanvasStatusText.Foreground = _authRedBrush;
-                }
-                ShowToast("Spotify verify failed");
-            }
-            finally
-            {
-                if (SettingsPanel.SpotifySaveSpDcBtn != null) SettingsPanel.SpotifySaveSpDcBtn.IsEnabled = true;
-            }
-        }
-
-        private async void SettingsPanel_SpotifyClearSpDcClick(object sender, RoutedEventArgs e)
-        {
-            Services.SpotifyCanvas.SpotifyCanvasService.SpDc = string.Empty;
-            await Services.SpotifyCanvas.SpotifyCanvasService.ClearAllCacheAsync();
-            if (SettingsPanel.SpotifySpDcTextBox != null) SettingsPanel.SpotifySpDcTextBox.Text = string.Empty;
-            _artworkLookedUpId = null;
-            _artworkCanvasFailedId = null;
-            UpdateSpotifyCanvasStatusUI();
-            UpdateAnimatedArtwork();
-            ShowToast("Spotify sp_dc cleared");
-        }
-
         private bool _isCheckingForUpdate;
 
         private void AutoCheckUpdateToggle_Toggled(object sender, RoutedEventArgs e)
@@ -748,18 +606,6 @@ namespace YTMusicWP
             {
                 YTMusicWP.Services.TileService.UpdateRecommendations(homeTracks, favoriteTracks, historyTracks, 5, true);
             }
-        }
-
-        private void NowPlayingStyleComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (SettingsPanel.NowPlayingStyleComboBox == null) return;
-            int idx = SettingsPanel.NowPlayingStyleComboBox.SelectedIndex;
-            var item = SettingsPanel.NowPlayingStyleComboBox.SelectedItem as ComboBoxItem;
-            string styleTag = (item != null && item.Tag != null) ? item.Tag.ToString() : idx.ToString();
-            var settings = Windows.Storage.ApplicationData.Current.LocalSettings;
-            settings.Values["NowPlayingStyle"] = styleTag;
-            _isAppleMusicStyle = (idx == 1);
-            ApplyNowPlayingStyle();
         }
 
         private async void RefreshStorageStats_Click(object sender, RoutedEventArgs e)

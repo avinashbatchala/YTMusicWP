@@ -1,11 +1,9 @@
+using Windows.Graphics.Imaging;
 using System;
 using System.IO;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Threading.Tasks;
 using Windows.UI.Xaml.Media.Imaging;
-using Lumia.Imaging;
-using Lumia.Imaging.Adjustments;
-using Lumia.Imaging.Transforms;
 
 namespace YTMusicWP.Services
 {
@@ -210,47 +208,66 @@ namespace YTMusicWP.Services
             _meshTopLuminances[0] = topLuminance;
         }
 
-        private static CropFilter GetCenterCropFilter(double srcW, double srcH)
+        private static async Task<WriteableBitmap> DecodeArtworkAsync(Stream source, int width, int height, int blurRadius = 0)
         {
-            if (srcW <= 0 || srcH <= 0 || Math.Abs(srcW - srcH) <= 2)
+            var decoder = await BitmapDecoder.CreateAsync(source.AsRandomAccessStream());
+            double scale = Math.Max((double)width / decoder.PixelWidth, (double)height / decoder.PixelHeight);
+            uint scaledWidth = Math.Max((uint)width, (uint)Math.Round(decoder.PixelWidth * scale));
+            uint scaledHeight = Math.Max((uint)height, (uint)Math.Round(decoder.PixelHeight * scale));
+            var transform = new BitmapTransform
             {
-                return null;
+                ScaledWidth = scaledWidth,
+                ScaledHeight = scaledHeight,
+                Bounds = new BitmapBounds
+                {
+                    X = (scaledWidth - (uint)width) / 2,
+                    Y = (scaledHeight - (uint)height) / 2,
+                    Width = (uint)width,
+                    Height = (uint)height
+                }
+            };
+            var pixels = await decoder.GetPixelDataAsync(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Premultiplied,
+                transform, ExifOrientationMode.IgnoreExifOrientation, ColorManagementMode.DoNotColorManage);
+            byte[] data = pixels.DetachPixelData();
+            if (blurRadius > 0)
+            {
+                var scratch = new byte[data.Length];
+                BlurRows(data, scratch, width, height, blurRadius, false);
+                BlurRows(scratch, data, height, width, blurRadius, true);
             }
+            var bitmap = new WriteableBitmap(width, height);
+            using (var buffer = bitmap.PixelBuffer.AsStream())
+                buffer.Write(data, 0, data.Length);
+            bitmap.Invalidate();
+            return bitmap;
+        }
 
-            double ratio = srcW / srcH;
-            double cropX, cropY, cropSize;
-
-            if (Math.Abs(ratio - (4.0 / 3.0)) < 0.08)
+        private static void BlurRows(byte[] source, byte[] target, int length, int rows, int radius, bool vertical)
+        {
+            int step = vertical ? rows * 4 : 4;
+            int samples = radius * 2 + 1;
+            for (int row = 0; row < rows; row++)
             {
-                // 4:3 YouTube letterboxed thumbnail (e.g. hqdefault.jpg 480x360 or sddefault.jpg 640x480).
-                // Active 16:9 video height is srcW * 9 / 16.
-                // Center-cropping removes the top & bottom black bars and yields a clean 1:1 square.
-                cropSize = srcW * 9.0 / 16.0;
-                cropX = (srcW - cropSize) / 2.0;
-                cropY = (srcH - cropSize) / 2.0;
+                int start = row * (vertical ? 4 : length * 4);
+                for (int channel = 0; channel < 4; channel++)
+                {
+                    int channelStart = start + channel;
+                    int sum = 0;
+                    for (int x = -radius; x <= radius; x++)
+                        sum += source[channelStart + Math.Min(length - 1, Math.Max(0, x)) * step];
+                    for (int x = 0; x < length; x++)
+                    {
+                        target[channelStart + x * step] = (byte)(sum / samples);
+                        sum += source[channelStart + Math.Min(length - 1, x + radius + 1) * step]
+                            - source[channelStart + Math.Max(0, x - radius) * step];
+                    }
+                }
             }
-            else if (ratio > 1.0)
-            {
-                // Landscape / 16:9 image (e.g. mqdefault.jpg 320x180, maxresdefault 1280x720, or Google CDN video).
-                // Center-crop to 1:1 square using full height.
-                cropSize = srcH;
-                cropX = (srcW - cropSize) / 2.0;
-                cropY = 0;
-            }
-            else
-            {
-                // Portrait image: crop to 1:1 square from top.
-                cropSize = srcW;
-                cropX = 0;
-                cropY = 0;
-            }
-
-            return new CropFilter(new Windows.Foundation.Rect(cropX, cropY, cropSize, cropSize));
         }
 
         /// <summary>
         /// Renders a blurred version of the source image at the specified dimensions.
-        /// Uses Lumia Imaging SDK BlurFilter for ARM NEON-accelerated blur.
+        /// Uses a separable box blur on a downsampled bitmap.
         /// Typical usage: 120×200 target with kernelSize=80 for frosted backdrop.
         /// </summary>
         public static async Task<WriteableBitmap> RenderBlurredAsync(
@@ -258,42 +275,7 @@ namespace YTMusicWP.Services
         {
             if (source == null || targetWidth <= 0 || targetHeight <= 0) return null;
             if (source.CanSeek) source.Position = 0;
-            var bitmap = new WriteableBitmap(targetWidth, targetHeight);
-            using (var imageSource = new StreamImageSource(source))
-            {
-                var info = await imageSource.GetInfoAsync();
-                var cropFilter = GetCenterCropFilter(info.ImageSize.Width, info.ImageSize.Height);
-
-                using (var filterEffect = new FilterEffect(imageSource))
-                {
-                    if (cropFilter != null)
-                    {
-                        filterEffect.Filters = new IFilter[]
-                        {
-                            cropFilter,
-                            new BlurFilter(kernelSize),
-                            new BlurFilter(kernelSize),
-                            new BlurFilter(kernelSize)
-                        };
-                    }
-                    else
-                    {
-                        filterEffect.Filters = new IFilter[]
-                        {
-                            new BlurFilter(kernelSize),
-                            new BlurFilter(kernelSize),
-                            new BlurFilter(kernelSize)
-                        };
-                    }
-
-                    using (var renderer = new WriteableBitmapRenderer(filterEffect, bitmap, OutputOption.Stretch))
-                    {
-                        await renderer.RenderAsync();
-                    }
-                }
-            }
-            bitmap.Invalidate();
-            return bitmap;
+            return await DecodeArtworkAsync(source, targetWidth, targetHeight, Math.Max(1, kernelSize / 4));
         }
 
         /// <summary>
@@ -305,31 +287,7 @@ namespace YTMusicWP.Services
         {
             if (source == null || targetWidth <= 0 || targetHeight <= 0) return null;
             if (source.CanSeek) source.Position = 0;
-            var bitmap = new WriteableBitmap(targetWidth, targetHeight);
-            using (var imageSource = new StreamImageSource(source))
-            {
-                var info = await imageSource.GetInfoAsync();
-                var cropFilter = GetCenterCropFilter(info.ImageSize.Width, info.ImageSize.Height);
-
-                if (cropFilter != null)
-                {
-                    using (var filterEffect = new FilterEffect(imageSource))
-                    {
-                        filterEffect.Filters = new IFilter[] { cropFilter };
-                        using (var renderer = new WriteableBitmapRenderer(filterEffect, bitmap, OutputOption.Stretch))
-                        {
-                            await renderer.RenderAsync();
-                        }
-                    }
-                }
-                else
-                {
-                    using (var renderer = new WriteableBitmapRenderer(imageSource, bitmap, OutputOption.Stretch))
-                    {
-                        await renderer.RenderAsync();
-                    }
-                }
-            }
+            var bitmap = await DecodeArtworkAsync(source, targetWidth, targetHeight);
 
             try
             {
@@ -410,31 +368,7 @@ namespace YTMusicWP.Services
             if (source.CanSeek) source.Position = 0;
 
             const int sampleSize = 120;
-            var sampleBmp = new WriteableBitmap(sampleSize, sampleSize);
-            using (var imageSource = new StreamImageSource(source))
-            {
-                var info = await imageSource.GetInfoAsync();
-                var cropFilter = GetCenterCropFilter(info.ImageSize.Width, info.ImageSize.Height);
-                if (cropFilter != null)
-                {
-                    using (var filterEffect = new FilterEffect(imageSource))
-                    {
-                        filterEffect.Filters = new IFilter[] { cropFilter };
-                        using (var renderer = new WriteableBitmapRenderer(filterEffect, sampleBmp, OutputOption.Stretch))
-                        {
-                            await renderer.RenderAsync();
-                        }
-                    }
-                }
-                else
-                {
-                    using (var renderer = new WriteableBitmapRenderer(imageSource, sampleBmp, OutputOption.Stretch))
-                    {
-                        await renderer.RenderAsync();
-                    }
-                }
-            }
-
+            var sampleBmp = await DecodeArtworkAsync(source, sampleSize, sampleSize);
             if (sampleBmp.PixelBuffer == null) return null;
             byte[] srcPx = sampleBmp.PixelBuffer.ToArray();
             var mesh = AppleMusicMeshGenerator.BuildMeshFromBgraPixels(srcPx, sampleSize, sampleSize, seed);
@@ -456,7 +390,7 @@ namespace YTMusicWP.Services
 
         /// <summary>
         /// Decodes an image stream into a 24x24 buffer (~2.3 KB) and extracts an attenuated ambient header tint.
-        /// Safe for UI-thread or background execution with explicit disposal of Lumia Imaging objects.
+        /// Safe for UI-thread or background execution with a scaled UWP bitmap decoder.
         /// </summary>
         public static async Task<MixRgb> SampleAmbientColorAsync(Stream source)
         {
@@ -464,31 +398,7 @@ namespace YTMusicWP.Services
             if (source.CanSeek) source.Position = 0;
 
             const int sampleSize = 24;
-            var sampleBmp = new WriteableBitmap(sampleSize, sampleSize);
-            using (var imageSource = new StreamImageSource(source))
-            {
-                var info = await imageSource.GetInfoAsync();
-                var cropFilter = GetCenterCropFilter(info.ImageSize.Width, info.ImageSize.Height);
-                if (cropFilter != null)
-                {
-                    using (var filterEffect = new FilterEffect(imageSource))
-                    {
-                        filterEffect.Filters = new IFilter[] { cropFilter };
-                        using (var renderer = new WriteableBitmapRenderer(filterEffect, sampleBmp, OutputOption.Stretch))
-                        {
-                            await renderer.RenderAsync();
-                        }
-                    }
-                }
-                else
-                {
-                    using (var renderer = new WriteableBitmapRenderer(imageSource, sampleBmp, OutputOption.Stretch))
-                    {
-                        await renderer.RenderAsync();
-                    }
-                }
-            }
-
+            var sampleBmp = await DecodeArtworkAsync(source, sampleSize, sampleSize);
             if (sampleBmp.PixelBuffer == null) return null;
             byte[] srcPx = sampleBmp.PixelBuffer.ToArray();
             return MixForYouRules.ComputeAmbientGlowRgb(srcPx, sampleSize, sampleSize);

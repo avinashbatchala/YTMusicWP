@@ -27,7 +27,7 @@
         </Grid.RowDefinitions>
 
         <!-- Library Header -->
-        <Grid Margin="15,39,15,8">
+        <Grid Margin="16,8,12,8">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
@@ -37,7 +37,7 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <Grid Width="32" Height="32" Margin="0,0,10,0">
-                <Border x:Name="LibAvatarFallback" x:FieldModifier="internal" Width="32" Height="32" CornerRadius="16" Background="{StaticResource BrandGreenBrush}">
+                <Border x:Name="LibAvatarFallback" x:FieldModifier="internal" Width="32" Height="32" Background="{StaticResource BrandGreenBrush}">
                     <TextBlock x:Name="LibAvatarLetter" x:FieldModifier="internal" Text="Y" FontFamily="{StaticResource MontserratBold}" FontWeight="Bold" FontSize="16" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
                 <Ellipse x:Name="LibAvatarImage" x:FieldModifier="internal" Width="32" Height="32" Visibility="Collapsed">
@@ -46,7 +46,7 @@
                     </Ellipse.Fill>
                 </Ellipse>
             </Grid>
-            <TextBlock x:Uid="NavLibrary" Grid.Column="1" Text="Library" FontSize="24" FontFamily="{StaticResource MontserratBold}" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+            <TextBlock x:Uid="NavLibrary" Grid.Column="1" Text="Library" FontSize="32" FontWeight="SemiLight" Foreground="White" VerticalAlignment="Center"/>
             <Button x:Name="LibrarySyncBtn" x:FieldModifier="internal" Grid.Column="2" Click="LibrarySync_Click" Style="{StaticResource IconButtonStyle}" Width="40" Height="40">
                 <TextBlock Text="&#xE117;" FontFamily="Segoe UI Symbol" FontSize="18" Foreground="White"/>
             </Button>
@@ -101,7 +101,7 @@
 
                         <!-- 1. Favorites -->
                         <Button x:Name="LibTileFavorite" x:FieldModifier="internal" Grid.Row="0" Grid.Column="0" Click="LibTileFavorite_Click" Style="{StaticResource CategoryButtonStyle}" Height="50">
-                            <Border Background="#FF99AE" CornerRadius="8" Height="50" Padding="12,0">
+                            <Border Background="#FF99AE" Height="50" Padding="12,0">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <Viewbox Width="20" Height="20" Margin="0,0,8,0">
                                         <Path Fill="#D10000" Data="M12,21.35L10.55,20.03C5.4,15.36 2,12.28 2,8.5C2,5.42 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.09C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.42 22,8.5C22,12.28 18.6,15.36 13.45,20.04L12,21.35Z"/>
@@ -113,7 +113,7 @@
 
                         <!-- 2. Followed -->
                         <Button x:Name="LibTileFollowed" x:FieldModifier="internal" Grid.Row="0" Grid.Column="2" Click="LibTileFollowed_Click" Style="{StaticResource CategoryButtonStyle}" Height="50">
-                            <Border Background="#FFEB3B" CornerRadius="8" Height="50" Padding="12,0">
+                            <Border Background="#FFEB3B" Height="50" Padding="12,0">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <Viewbox Width="20" Height="20" Margin="0,0,8,0">
                                         <Path Fill="Black" Data="M5,9.2h3V19H5V9.2z M10.6,5h2.8v14h-2.8V5z M16.2,13H19v6h-2.8V13z"/>
@@ -125,7 +125,7 @@
 
                         <!-- 3. Most Played -->
                         <Button x:Name="LibTileMostPlayed" x:FieldModifier="internal" Grid.Row="2" Grid.Column="0" Click="LibTileMostPlayed_Click" Style="{StaticResource CategoryButtonStyle}" Height="50">
-                            <Border Background="#00BCD4" CornerRadius="8" Height="50" Padding="12,0">
+                            <Border Background="#00BCD4" Height="50" Padding="12,0">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <Viewbox Width="20" Height="20" Margin="0,0,8,0">
                                         <Path Fill="Black" Data="M16,6l2.29,2.29-4.88,4.88-4-4L2,16.59 3.41,18l6-6 4,4 6.3-6.29L22,12V6z"/>
@@ -137,7 +137,7 @@
 
                         <!-- 4. Downloaded -->
                         <Button x:Name="LibTileDownloaded" x:FieldModifier="internal" Grid.Row="2" Grid.Column="2" Click="LibTileDownloaded_Click" Style="{StaticResource CategoryButtonStyle}" Height="50">
-                            <Border Background="#4CAF50" CornerRadius="8" Height="50" Padding="12,0">
+                            <Border Background="#4CAF50" Height="50" Padding="12,0">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <Viewbox Width="20" Height="20" Margin="0,0,8,0">
                                         <Path Fill="Black" Data="M19,9h-4V3H9v6H5l7,7 7-7z M5,18v2h14v-2H5z"/>
@@ -149,7 +149,7 @@
 
                         <!-- 5. Listening stats -->
                         <Button Grid.Row="4" Grid.Column="0" Click="LibTileStats_Click" Style="{StaticResource CategoryButtonStyle}" Height="50">
-                            <Border Background="#B39DDB" CornerRadius="8" Height="50" Padding="12,0">
+                            <Border Background="#B39DDB" Height="50" Padding="12,0">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <Viewbox Width="20" Height="20" Margin="0,0,8,0">
                                         <Path Fill="Black" Data="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20M12.5,7H11V13L16.2,16.2L17,14.9L12.5,12.2V7Z"/>
@@ -161,7 +161,7 @@
 
                         <!-- 6. Mix for you -->
                         <Button x:Name="LibTileMix" x:FieldModifier="internal" Grid.Row="4" Grid.Column="2" Click="LibTileMix_Click" Style="{StaticResource CategoryButtonStyle}" Height="50">
-                            <Border Background="#64B5F6" CornerRadius="8" Height="50" Padding="12,0">
+                            <Border Background="#64B5F6" Height="50" Padding="12,0">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <Viewbox Width="20" Height="20" Margin="0,0,8,0">
                                         <Path Fill="Black" Data="M12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14A2,2 0 0,0 14,12A2,2 0 0,0 12,10M7.76,16.24L9.17,14.83C8.45,14.11 8,13.11 8,12C8,10.89 8.45,9.89 9.17,9.17L7.76,7.76C6.67,8.85 6,10.35 6,12C6,13.65 6.67,15.15 7.76,16.24M16.24,7.76L14.83,9.17C15.55,9.89 16,10.89 16,12C16,13.11 15.55,14.11 14.83,14.83L16.24,16.24C17.33,15.15 18,13.65 18,12C18,10.35 17.33,8.85 16.24,7.76M4.93,19.07L6.34,17.66C4.89,16.21 4,14.21 4,12C4,9.79 4.89,7.79 6.34,6.34L4.93,4.93C3.12,6.74 2,9.24 2,12C2,14.76 3.12,17.26 4.93,19.07M19.07,4.93L17.66,6.34C19.11,7.79 20,9.79 20,12C20,14.21 19.11,16.21 17.66,17.66L19.07,19.07C20.88,17.26 22,14.76 22,12C22,9.24 20.88,6.74 19.07,4.93Z"/>
@@ -193,7 +193,7 @@
                                             </MenuFlyout>
                                         </FlyoutBase.AttachedFlyout>
                                         <StackPanel>
-                                            <Rectangle Width="110" Height="110" RadiusX="8" RadiusY="8" Margin="0,0,0,6">
+                                            <Rectangle Width="110" Height="110" Margin="0,0,0,6">
                                                 <Rectangle.Fill>
                                                     <ImageBrush Stretch="UniformToFill" AlignmentX="Center" AlignmentY="Center">
                                                         <ImageBrush.ImageSource>
@@ -244,11 +244,11 @@
                         <!-- Thumbnail area -->
                         <Grid Width="56" Height="56" Margin="0,0,12,0">
                             <!-- Fallback: icon on dark background (always rendered behind) -->
-                            <Border CornerRadius="6" Background="{StaticResource SurfaceHighBrush}">
+                            <Border Background="{StaticResource SurfaceHighBrush}">
                                 <TextBlock Text="{Binding IconGlyph}" FontFamily="Segoe UI Symbol" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White"/>
                             </Border>
                             <!-- Thumbnail image on top (covers icon when available) -->
-                            <Border CornerRadius="6">
+                            <Border>
                                 <Border.Background>
                                     <ImageBrush Stretch="UniformToFill">
                                         <ImageBrush.ImageSource>

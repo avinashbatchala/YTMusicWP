@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build Windows 10 Mobile ARM package",
+      "type": "process",
+      "command": "${env:ProgramFiles(x86)}\\Microsoft Visual Studio\\2017\\BuildTools\\MSBuild\\15.0\\Bin\\MSBuild.exe",
+      "args": [
+        "YTMusicWP\\YTMusicWP.csproj",
+        "/restore",
+        "/p:VisualStudioVersion=15.0",
+        "/p:Configuration=Debug",
+        "/p:Platform=ARM",
+        "/p:GenerateAppxPackageOnBuild=true"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

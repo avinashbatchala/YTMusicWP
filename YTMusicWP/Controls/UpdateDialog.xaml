@@ -15,7 +15,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Button Grid.Row="0" Click="Close_Click" Style="{StaticResource IconButtonStyle}" Background="Transparent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-        <Border x:Name="Sheet" Grid.Row="1" Background="#202020" CornerRadius="20,20,0,0" Padding="20,15,20,18" MaxHeight="520">
+        <Border x:Name="Sheet" Grid.Row="1" Background="#202020" Padding="20,15,20,18" MaxHeight="520">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -25,9 +25,9 @@
 
                 <!-- Drag handle & Header -->
                 <StackPanel Grid.Row="0">
-                    <Rectangle Width="36" Height="4" Fill="#666666" RadiusX="2" RadiusY="2" Margin="0,0,0,12" HorizontalAlignment="Center"/>
+                    <Rectangle Width="36" Height="4" Fill="#666666" Margin="0,0,0,12" HorizontalAlignment="Center"/>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                        <Border Background="{StaticResource BrandGreenBrush}" CornerRadius="10" Width="24" Height="24" Margin="0,0,10,0" VerticalAlignment="Center">
+                        <Border Background="{StaticResource BrandGreenBrush}" Width="24" Height="24" Margin="0,0,10,0" VerticalAlignment="Center">
                             <TextBlock Text="&#xE118;" FontFamily="Segoe UI Symbol" FontSize="12" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <TextBlock x:Uid="Update_Available" Text="Update available" FontSize="18" FontFamily="{StaticResource MontserratBold}" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
@@ -49,7 +49,7 @@
                     </Grid.ColumnDefinitions>
                     <Button Grid.Column="0" x:Uid="Common_Cancel" Content="Cancel" Click="Close_Click" Background="#2A2A2A" Foreground="White" FontFamily="{StaticResource MontserratSemiBold}" FontSize="14" Height="46" HorizontalAlignment="Stretch" Margin="0,0,6,0" BorderThickness="0"/>
                     <Button Grid.Column="1" Click="Download_Click" Style="{StaticResource IconButtonStyle}" Height="46" Margin="6,0,0,0">
-                        <Border Background="{StaticResource BrandGreenBrush}" CornerRadius="10">
+                        <Border Background="{StaticResource BrandGreenBrush}">
                             <TextBlock x:Uid="Update_Download" Text="Download" FontSize="14" Foreground="Black" FontFamily="{StaticResource MontserratBold}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                     </Button>

@@ -139,7 +139,6 @@ namespace YTMusicWP
             ClearLitLines();
             ClearMiniLyric();
             UpdateAppleMusicLyricStrip(TimeSpan.Zero, force: true);
-            SyncCanvasIdleLyric();
             UpdateLyricsOffsetUI();
             _cachedLyricsScrollViewer = null;
             _cachedFullscreenLyricsScrollViewer = null;
@@ -762,7 +761,6 @@ namespace YTMusicWP
                 ForceUpdateLyricUI();
             }
             UpdateAppleMusicLyricStrip(effPos, force: true);
-            SyncCanvasIdleLyric();
             UpdateLyricsOffsetUI();
             UpdateWordTimerState();
         }
@@ -1489,7 +1487,6 @@ namespace YTMusicWP
                     if (isAmMain)
                     {
                         UpdateAppleMusicLyricStrip(effPos);
-                        SyncCanvasIdleLyric();
                     }
                 }
                 else if (currentLyricIndex >= 0 && currentLyricIndex < currentLyrics.Count)
@@ -2551,7 +2548,6 @@ namespace YTMusicWP
                 {
                     UpdateActiveLineWordProgress(effPos, false);
                     UpdateAppleMusicLyricStrip(effPos, force: true);
-                    SyncCanvasIdleLyric();
                 }
             }
         }

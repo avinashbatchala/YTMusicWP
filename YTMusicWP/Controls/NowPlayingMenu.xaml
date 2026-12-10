@@ -16,16 +16,16 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Button Grid.Row="0" Click="Close_Click" Style="{StaticResource IconButtonStyle}" Background="Transparent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-        <Border x:Name="Sheet" Grid.Row="1" Background="{StaticResource SurfaceCardBrush}" CornerRadius="20,20,0,0" Padding="0,0,0,0">
+        <Border x:Name="Sheet" Grid.Row="1" Background="{StaticResource SurfaceCardBrush}" Padding="0,0,0,0">
             <StackPanel>
                 <!-- Drag handle -->
-                <Rectangle Width="36" Height="4" Fill="#666666" RadiusX="2" RadiusY="2" Margin="0,10,0,8" HorizontalAlignment="Center"/>
+                <Rectangle Width="36" Height="4" Fill="#666666" Margin="0,10,0,8" HorizontalAlignment="Center"/>
                 <Grid Margin="20,0,20,12">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="50"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <Rectangle Grid.Column="0" Width="50" Height="50" RadiusX="4" RadiusY="4">
+                    <Rectangle Grid.Column="0" Width="50" Height="50">
                         <Rectangle.Fill>
                             <ImageBrush x:Name="MenuCoverImage" x:FieldModifier="internal" Stretch="UniformToFill" AlignmentX="Center" AlignmentY="Center"/>
                         </Rectangle.Fill>
@@ -105,7 +105,7 @@
                                     <Grid>
                                         <Path x:Name="DownloadIcon" Data="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z" Fill="White"/>
                                         <!-- Shown instead of the arrow once the track is saved on the device -->
-                                        <Path x:Name="DownloadedIcon" Data="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M10,17L5,12L6.41,10.59L10,14.17L17.59,6.58L19,8L10,17Z" Fill="#1DB954" Visibility="Collapsed"/>
+                                        <Path x:Name="DownloadedIcon" Data="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M10,17L5,12L6.41,10.59L10,14.17L17.59,6.58L19,8L10,17Z" Fill="#36A9F5" Visibility="Collapsed"/>
                                     </Grid>
                                 </Viewbox>
                                 <TextBlock x:Name="DownloadText" Grid.Column="1" Text="Download" FontSize="16" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Left"/>

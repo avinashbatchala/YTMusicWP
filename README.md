@@ -227,26 +227,14 @@ Contributions, bug reports, and pull requests are warmly welcome!
 
 **AI Policy:** AI-*driven* work is welcome, as long as you personally review every line before telling the AI to commit and open the PR yourself. PRs opened directly by coding-agent or bot accounts are closed automatically. See [CONTRIBUTING.md](CONTRIBUTING.md) for full details.
 
-### Building from Source
-- Windows 8.1 / 10 / 11
-- Visual Studio 2015 (with Windows Phone 8.1 SDK installed)
-- MSBuild v14.0
+### Building the Windows 10 Mobile port
 
-```powershell
-git clone https://github.com/Yasukoisreal/YTMusicWP.git
-cd YTMusicWP
-.\nuget.exe restore YTMusicWP.sln
+Install Visual Studio 2017 Build Tools with UWP support and Windows SDK 16299.
+Open the repository in VS Code and press **Ctrl+Shift+B** to restore dependencies and build the ARM debug package.
+The package and its ARM framework dependencies are under `YTMusicWP/AppPackages`.
 
-# Build Release ARM package for Lumia
-& "C:\Program Files (x86)\MSBuild\14.0\Bin\MSBuild.exe" YTMusicWP.sln /p:Configuration=Release /p:Platform=ARM
-
-# Build ARM, pack the .appx and install it on the attached phone
-# (Visual Studio's own ARM deploy fails with DEP6810 / MDILXapCompile 2001)
-powershell -ExecutionPolicy Bypass -File tools\Build-ArmAppx.ps1 -Install 0 -Launch
-
-# Run automated unit test suite (169 offline tests)
-& "C:\Program Files (x86)\Microsoft Visual Studio 14.0\Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.console.exe" YTMusicWP.Tests\bin\Debug\YTMusicWP.Tests.dll /TestCaseFilter:"TestCategory!=LiveNetwork"
-```
+For release builds, run the same MSBuild command with `Configuration=Release`.
+Sign the resulting APPX with a certificate whose subject matches the manifest publisher, then deploy it with the SDK's `WinAppDeployCmd.exe`. The current manifest uses a local development publisher and a separate package identity for the UWP port.
 
 ## Legal Disclaimer & Terms of Use
 

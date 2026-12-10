@@ -16,7 +16,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Button Grid.Row="0" Click="Close_Click" Style="{StaticResource IconButtonStyle}" Background="Transparent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-        <Border x:Name="Sheet" Grid.Row="1" Background="#202020" CornerRadius="20,20,0,0" Padding="20,15,20,15" MaxHeight="520">
+        <Border x:Name="Sheet" Grid.Row="1" Background="#202020" Padding="20,15,20,15" MaxHeight="520">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -26,7 +26,7 @@
 
                 <!-- Drag handle & Header -->
                 <StackPanel Grid.Row="0">
-                    <Rectangle Width="36" Height="4" Fill="#666666" RadiusX="2" RadiusY="2" Margin="0,0,0,12" HorizontalAlignment="Center"/>
+                    <Rectangle Width="36" Height="4" Fill="#666666" Margin="0,0,0,12" HorizontalAlignment="Center"/>
                     <TextBlock x:Uid="Credits_Title" Text="Song credits" FontSize="18" FontFamily="{StaticResource MontserratBold}" FontWeight="Bold" Foreground="White" Margin="0,0,0,4"/>
                     <TextBlock x:Name="SongCreditsTrackTitle" Text="" FontSize="14" Foreground="{StaticResource BrandGreenBrush}" Margin="0,0,0,12" TextTrimming="CharacterEllipsis"/>
                     <Rectangle Height="1" Fill="#333333" Margin="0,0,0,10"/>

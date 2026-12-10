@@ -43,7 +43,7 @@
 
             <TextBlock x:Name="HeaderTitle" Grid.Column="1" Text="" FontSize="21" FontFamily="{StaticResource MontserratBold}" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
 
-            <Border x:Name="SelectionBadge" Grid.Column="2" Background="#FF242424" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="12" Padding="10,4" VerticalAlignment="Center" Visibility="Collapsed">
+            <Border x:Name="SelectionBadge" Grid.Column="2" Background="#FF242424" BorderBrush="#33FFFFFF" BorderThickness="1" Padding="10,4" VerticalAlignment="Center" Visibility="Collapsed">
                 <TextBlock x:Name="SelectionCountText" Text="" FontSize="12" FontFamily="{StaticResource MontserratSemiBold}" Foreground="White"/>
             </Border>
         </Grid>
@@ -86,7 +86,7 @@
             </Grid.ColumnDefinitions>
 
             <Button x:Name="TuneButton" Grid.Column="0" Click="Tune_Click" Style="{StaticResource IconButtonStyle}" Width="50" Height="50" MinHeight="0" Margin="0,0,12,0">
-                <Border x:Name="TuneCircle" Width="50" Height="50" CornerRadius="25" Background="#FF262626">
+                <Border x:Name="TuneCircle" Width="50" Height="50" Background="#FF262626">
                     <Viewbox Width="22" Height="22">
                         <Path x:Name="TuneIconPath" Fill="White" Stretch="Uniform" Data="M3,17 L3,19 L9,19 L9,17 L3,17 Z M3,5 L3,7 L13,7 L13,5 L3,5 Z M13,21 L13,19 L21,19 L21,17 L13,17 L13,15 L11,15 L11,21 L13,21 Z M7,9 L7,11 L3,11 L3,13 L7,13 L7,15 L9,15 L9,9 L7,9 Z M21,13 L21,11 L11,11 L11,13 L21,13 Z M15,9 L17,9 L17,7 L21,7 L21,5 L17,5 L17,3 L15,3 L15,9 Z"/>
                     </Viewbox>
@@ -94,7 +94,7 @@
             </Button>
 
             <Button x:Name="DoneButton" Grid.Column="1" Click="Done_Click" Style="{StaticResource IconButtonStyle}" Height="50" MinHeight="0" Padding="0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
-                <Border x:Name="DonePill" Background="#FF262626" CornerRadius="25" Height="50" Padding="24,0">
+                <Border x:Name="DonePill" Background="#FF262626" Height="50" Padding="24,0">
                     <TextBlock x:Name="DoneButtonText" Text="" FontSize="15" FontFamily="{StaticResource MontserratBold}" FontWeight="Bold" Foreground="#8CFFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
             </Button>

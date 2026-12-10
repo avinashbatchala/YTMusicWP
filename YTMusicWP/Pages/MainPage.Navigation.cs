@@ -1,6 +1,6 @@
 using System;
 using System.Threading.Tasks;
-using Windows.Phone.UI.Input;
+using Windows.UI.Core;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Media;
@@ -11,7 +11,7 @@ namespace YTMusicWP
     {
         // ── Bottom Navigation ──
         private int _currentTab = 0; // 0=Home, 1=Search, 2=Library
-        private static readonly SolidColorBrush _navActiveBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 255, 255, 255));
+        private static readonly SolidColorBrush _navActiveBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 54, 169, 245));
         private static readonly SolidColorBrush _navInactiveBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 179, 179, 179));
 
         // ── Display layers (Canvas.ZIndex in MainPage.xaml) ──
@@ -23,7 +23,7 @@ namespace YTMusicWP
         //     0 tab content
         // Same ZIndex: the element later in MainPage.xaml is on top (Create playlist over Add to playlist,
         // Artist picker over the menu, Playlist/Artist over Mood over Settings).
-        private void HardwareButtons_BackPressed(object sender, BackPressedEventArgs e)
+        private void Navigation_BackRequested(object sender, BackRequestedEventArgs e)
         {
             if (LoginWebContainer.Visibility == Visibility.Visible)
             {
@@ -114,12 +114,6 @@ namespace YTMusicWP
                 e.Handled = true;
                 HandleRadioBuilderBack();
             }
-            else if (_currentTab == SamplesTab)
-            {
-                // Samples is a tab: back goes Home (SwitchTab closes the Samples view)
-                e.Handled = true;
-                SwitchTab(0);
-            }
             else if (PlaylistDetailsView.Visibility == Visibility.Visible || ArtistProfileView.Visibility == Visibility.Visible)
             {
                 e.Handled = true;
@@ -180,8 +174,6 @@ namespace YTMusicWP
         /// </summary>
         private void LeaveImmersiveViewsForPage()
         {
-            StopAnimatedArtwork();
-            if (_currentTab == SamplesTab) SwitchTab(0);
             if (NowPlayingView.Visibility == Visibility.Visible)
             {
                 _isClosingNowPlaying = false;
@@ -280,12 +272,10 @@ namespace YTMusicWP
 
             // [OPT] Stop background timers that animate offscreen elements
             StopTitleMarquee();
-            StopShortsLoop();
 
             // Close overlay views when switching tabs
             CloseTabOverlays();
             // Leaving the Samples tab stops its video (and resumes the main player if Samples paused it)
-            if (_shortsIsOpen) CloseShortsView();
             // Fade-in animation for active panel
             var panels = new FrameworkElement[] { HomePanel, SearchPanel, LibraryPanel, null, MixForYouPanel };
             for (int i = 0; i < panels.Length; i++)
@@ -309,23 +299,16 @@ namespace YTMusicWP
                 }
             }
 
-            NavHomeIcon.Fill = (tab == 0) ? _navActiveBrush : _navInactiveBrush;
             NavHomeText.Foreground = (tab == 0) ? _navActiveBrush : _navInactiveBrush;
 
-            NavSearchIcon.Fill = (tab == 1) ? _navActiveBrush : _navInactiveBrush;
             NavSearchText.Foreground = (tab == 1) ? _navActiveBrush : _navInactiveBrush;
 
-            NavLibraryIcon.Fill = (tab == 2) ? _navActiveBrush : _navInactiveBrush;
             NavLibraryText.Foreground = (tab == 2) ? _navActiveBrush : _navInactiveBrush;
 
-            NavSamplesIcon.Fill = (tab == SamplesTab) ? _navActiveBrush : _navInactiveBrush;
-            NavSamplesText.Foreground = (tab == SamplesTab) ? _navActiveBrush : _navInactiveBrush;
 
-            if (NavMixIcon != null) NavMixIcon.Fill = (tab == MixTab) ? _navActiveBrush : _navInactiveBrush;
             if (NavMixText != null) NavMixText.Foreground = (tab == MixTab) ? _navActiveBrush : _navInactiveBrush;
 
-            if (tab == SamplesTab) OpenSamplesTab();
-            Services.MemoryHelper.Mark(tab == 0 ? "Home" : tab == 1 ? "Search" : tab == 2 ? "Library" : tab == MixTab ? "Mix" : "Samples");
+            Services.MemoryHelper.Mark(tab == 0 ? "Home" : tab == 1 ? "Search" : tab == 2 ? "Library" : "Mix");
 
             if (Services.MemoryHelper.IsLowMemoryDevice)
             {
@@ -344,7 +327,6 @@ namespace YTMusicWP
             }
             Services.MotionHelper.ShowPage(SettingsPanel);
             RefreshLastFmSettings();
-            UpdateSpotifyCanvasStatusUI();
             var ignoredAccounts = RefreshAccountListAsync();
             await UpdateStorageDisplayAsync();
         }

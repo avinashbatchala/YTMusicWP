@@ -44,12 +44,12 @@
         </Grid>
 
         <!-- Header -->
-        <Grid Grid.Row="0" Margin="15,39,15,8">
+        <Grid Grid.Row="0" Margin="16,8,12,8">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <TextBlock x:Uid="Mix_Title" Grid.Column="0" Text="Mix for you" FontSize="24" FontFamily="{StaticResource MontserratBold}" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Uid="Mix_Title" Grid.Column="0" Text="Mix for you" FontSize="24" FontWeight="SemiLight" Foreground="White" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
             <Button x:Name="MixRefreshBtn" x:FieldModifier="internal" Grid.Column="1" Click="MixRefresh_Click" Style="{StaticResource IconButtonStyle}" Width="40" Height="40">
                 <TextBlock Text="&#xE117;" FontFamily="Segoe UI Symbol" FontSize="18" Foreground="White"/>
             </Button>
@@ -92,8 +92,8 @@
                                     <RowDefinition Height="*"/>
                                 </Grid.RowDefinitions>
                                 <Grid Grid.Row="0" Width="{Binding CoverSize}" Height="{Binding CoverSize}" HorizontalAlignment="Center">
-                                    <Border Background="#242424" CornerRadius="8"/>
-                                    <Rectangle RadiusX="8" RadiusY="8">
+                                    <Border Background="#242424"/>
+                                    <Rectangle>
                                         <Rectangle.Fill>
                                             <ImageBrush Stretch="UniformToFill" AlignmentX="Center" AlignmentY="Center">
                                                 <ImageBrush.ImageSource>

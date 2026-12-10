@@ -16,7 +16,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Button Grid.Row="0" Click="Close_Click" Style="{StaticResource IconButtonStyle}" Background="Transparent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-        <Border x:Name="Sheet" Grid.Row="1" Background="{StaticResource SurfaceElevated2Brush}" CornerRadius="20,20,0,0" Padding="20,15,20,15" MaxHeight="540">
+        <Border x:Name="Sheet" Grid.Row="1" Background="{StaticResource SurfaceElevated2Brush}" Padding="20,15,20,15" MaxHeight="540">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -26,7 +26,7 @@
 
                 <!-- Header -->
                 <StackPanel Grid.Row="0">
-                    <Rectangle Width="36" Height="4" Fill="#666666" RadiusX="2" RadiusY="2" Margin="0,0,0,10" HorizontalAlignment="Center"/>
+                    <Rectangle Width="36" Height="4" Fill="#666666" Margin="0,0,0,10" HorizontalAlignment="Center"/>
                     <Grid Margin="0,0,0,8">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>

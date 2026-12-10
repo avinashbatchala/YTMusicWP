@@ -72,7 +72,6 @@ namespace YTMusicWP
                 if (BigCoverRectangle != null) { BigCoverRectangle.Width = boxW; BigCoverRectangle.Height = boxH; }
                 if (BigCoverShadow != null) { BigCoverShadow.Width = Math.Max(0, boxW - 10); BigCoverShadow.Height = Math.Max(0, boxH - 10); }
                 if (MiniCoverRectangle != null) MiniCoverRectangle.Width = (aspect > 1.3) ? 82 : 46;
-                SyncArtworkVideoToCover();
             }
             catch { }
         }
@@ -100,33 +99,10 @@ namespace YTMusicWP
                 AppleMusicArtwork.Height = h;
                 if (double.IsNaN(AppleMusicArtwork.Width) || Math.Abs(AppleMusicArtwork.Width - w) > 1) AppleMusicArtwork.Width = w;
 
-                // Preserve 3:4 portrait animated artwork container height while still cover stays square
-                bool portraitVideoActive = _artworkVideo != null && _artworkVideo.Parent == AppleMusicArtworkGrid &&
-                    _artworkVideo.NaturalVideoHeight > _artworkVideo.NaturalVideoWidth && _artworkVideo.NaturalVideoWidth > 0;
-                if (portraitVideoActive)
-                {
-                    double totalH = parent.ActualHeight > 0 ? parent.ActualHeight : slot;
-                    double maxTallH = Math.Floor(totalH * 0.75);
-                    double idealTallH = Math.Floor(w * ((double)_artworkVideo.NaturalVideoHeight / _artworkVideo.NaturalVideoWidth));
-                    if (maxTallH > 0) idealTallH = Math.Min(idealTallH, maxTallH);
-                    double tallH = Math.Max(h, idealTallH);
-                    Grid.SetRowSpan(AppleMusicArtworkGrid, 3);
-                    if (double.IsNaN(AppleMusicArtworkGrid.Height) || Math.Abs(AppleMusicArtworkGrid.Height - tallH) > 1)
-                    {
-                        AppleMusicArtworkGrid.Height = tallH;
-                        SizeArtworkVideo();
-                    }
-                    var clipT = AppleMusicArtworkGrid.Clip;
-                    if (clipT == null || Math.Abs(clipT.Rect.Width - w) > 0.5 || Math.Abs(clipT.Rect.Height - tallH) > 0.5)
-                        AppleMusicArtworkGrid.Clip = new Windows.UI.Xaml.Media.RectangleGeometry { Rect = new Windows.Foundation.Rect(0, 0, w, tallH) };
-                    return;
-                }
-
                 if (Grid.GetRowSpan(AppleMusicArtworkGrid) != 2) Grid.SetRowSpan(AppleMusicArtworkGrid, 2);
                 if (double.IsNaN(AppleMusicArtworkGrid.Height) || Math.Abs(AppleMusicArtworkGrid.Height - h) > 1)
                 {
                     AppleMusicArtworkGrid.Height = h;
-                    SyncArtworkVideoToCover();
                 }
                 // Runs every second from the position timer: only replace the clip when the size really changed
                 var clip = AppleMusicArtworkGrid.Clip;
@@ -228,7 +204,6 @@ namespace YTMusicWP
 
                 currentTrack = track;
                 if (CommentsSheetDialog != null) CommentsSheetDialog.NotifyTrackChanged(track);
-                UpdateAnimatedArtwork();
                 _lastLiveCheck = DateTime.MinValue;
                 _isCurrentLiveCached = false;
             MiniTitle.Text = track.Title; BigTitle.Text = track.Title;
@@ -930,7 +905,6 @@ namespace YTMusicWP
                         bool isPlaying = (state == MediaPlayerState.Playing || state == MediaPlayerState.Buffering || state == MediaPlayerState.Opening);
                         if (isPlaying) SetPositionTimerRunning(true); // the timer stops itself once playback stops
                         SetPlayPauseIcon(isPlaying);
-                        if (state == MediaPlayerState.Playing) PauseSamplesForMainPlayer();
                         InvalidateLyricsClock();
                         UpdateWordTimerState();
                     }
@@ -1099,10 +1073,6 @@ namespace YTMusicWP
                             {
                                 UpdateAppleMusicLyricStrip(effPos);
                             }
-                            if (CanvasIdleOverlay != null && CanvasIdleOverlay.Visibility == Visibility.Visible)
-                            {
-                                SyncCanvasIdleLyric();
-                            }
                         }
 
                         int newIndex = FindLyricIndexAt(effPos);
@@ -1222,7 +1192,6 @@ namespace YTMusicWP
                                 UpdateAppleMusicLyricStrip(effPos, force: true);
                             else
                                 UpdateMiniLyric(currentLyrics[MiniLyricIndex()].Text);
-                            SyncCanvasIdleLyric();
                         }
                     }
                     catch { }
@@ -1547,7 +1516,6 @@ namespace YTMusicWP
                 if (!string.IsNullOrEmpty(vid))
                 {
                     currentTrack = new YouTubeTrack { VideoId = vid, Title = title, ChannelName = artist, ThumbnailUrl = thumb };
-                    UpdateAnimatedArtwork();
                     bool isFav = favoriteTracks.Any(t => t.VideoId == vid);
                     try { ApplicationData.Current.LocalSettings.Values["CurrentTrackIsFavorite"] = isFav; } catch { }
                     UpdateHeartButtonsUI(isFav);
@@ -1826,7 +1794,6 @@ namespace YTMusicWP
                                 if (CommentsSheetDialog != null) CommentsSheetDialog.NotifyTrackChanged(currentTrack);
                                 if (!isError) StartPlaybackTrackingSession(currentTrack, _activeQueueSourcePlaylistId, false);
                                 OnTrackStartedAsHost(currentTrack);
-                                UpdateAnimatedArtwork();
 
                                 bool isFav = favoriteTracks.Any(t => t.VideoId == vid);
                                 try { ApplicationData.Current.LocalSettings.Values["CurrentTrackIsFavorite"] = isFav; } catch { }
@@ -2485,7 +2452,6 @@ namespace YTMusicWP
 
                 UpdateLyricsFadeColors(targetColor);
                 // The backdrop / wash behind the animated artwork changed: repaint its fade to match
-                if (_artworkFade != null && _artworkFade.Opacity > 0) UpdateArtworkFade();
 
                 UpdateDockActiveState(NowPlayingPivot != null && NowPlayingPivot.SelectedIndex > 0 ? NowPlayingPivot.SelectedIndex : -1);
                 UpdateAppleMusicQueuePillsUI();
@@ -2506,7 +2472,6 @@ namespace YTMusicWP
 
             if (NowPlayingGradientTop != null) NowPlayingGradientTop.Color = targetColor;
             if (NowPlayingGradientMid != null) NowPlayingGradientMid.Color = midColor;
-            UpdateArtworkCornerColors();
             UpdateLyricsFadeColors(targetColor);
             if (FullscreenLyricsGradientTop != null) FullscreenLyricsGradientTop.Color = targetColor;
             if (FullscreenLyricsGradientMid != null) FullscreenLyricsGradientMid.Color = midColor;
@@ -2750,10 +2715,6 @@ namespace YTMusicWP
             _meshLayerSb = sb;
             sb.Begin();
 
-            if (_artworkFade != null && _artworkFade.Opacity > 0)
-            {
-                var ignored = Dispatcher.RunAsync(CoreDispatcherPriority.Low, UpdateArtworkFade);
-            }
         }
 
         public void ForceUpdateLyricUI(int oldIndex = -1)
@@ -2912,7 +2873,6 @@ namespace YTMusicWP
                 {
                     UpdateMiniLyric(currentLyrics[MiniLyricIndex()].Text, force: true);
                 }
-                SyncCanvasIdleLyric();
             }
             else
             {

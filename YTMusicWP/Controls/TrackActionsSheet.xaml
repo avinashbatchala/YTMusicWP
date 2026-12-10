@@ -16,16 +16,16 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Button Grid.Row="0" Click="Close_Click" Style="{StaticResource IconButtonStyle}" Background="Transparent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-        <Border x:Name="Sheet" Grid.Row="1" Background="{StaticResource SurfaceCardBrush}" CornerRadius="20,20,0,0" Padding="0,10,0,0">
+        <Border x:Name="Sheet" Grid.Row="1" Background="{StaticResource SurfaceCardBrush}" Padding="0,10,0,0">
             <StackPanel Tapped="Content_Tapped">
                 <!-- Drag handle -->
-                <Rectangle Width="36" Height="4" Fill="#666666" RadiusX="2" RadiusY="2" Margin="0,10,0,10" HorizontalAlignment="Center"/>
+                <Rectangle Width="36" Height="4" Fill="#666666" Margin="0,10,0,10" HorizontalAlignment="Center"/>
                 <Grid Margin="20,0,20,20">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="50"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <Rectangle Grid.Column="0" Width="50" Height="50" RadiusX="6" RadiusY="6">
+                    <Rectangle Grid.Column="0" Width="50" Height="50">
                         <Rectangle.Fill>
                             <ImageBrush x:Name="BottomSheetCover" Stretch="UniformToFill">
                                 <ImageBrush.RelativeTransform>

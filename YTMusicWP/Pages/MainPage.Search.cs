@@ -874,10 +874,6 @@ namespace YTMusicWP
             {
                 OpenYouTubePlaylist(item.PlaylistId, item.Title, item.ThumbnailUrl);
             }
-            else
-            {
-                OpenShortsView(0);
-            }
         }
 
         private void UpdateDefaultSearchChips()

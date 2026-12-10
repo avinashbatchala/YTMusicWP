@@ -20,7 +20,6 @@ using Windows.UI.Xaml.Media;
 using Windows.UI.Xaml.Navigation;
 using System.Threading;
 using Windows.Networking.BackgroundTransfer;
-using Windows.Phone.UI.Input;
 using Windows.ApplicationModel.DataTransfer;
 using Anim = Windows.UI.Xaml.Media.Animation;
 
@@ -167,7 +166,6 @@ namespace YTMusicWP
                 AppleMusicPlayBox.Visibility = isPlaying ? Visibility.Collapsed : Visibility.Visible;
             if (AppleMusicPauseBox != null)
                 AppleMusicPauseBox.Visibility = isPlaying ? Visibility.Visible : Visibility.Collapsed;
-            SyncAnimatedArtworkPlayback(isPlaying);
 
             if (changed)
             {
@@ -281,8 +279,7 @@ namespace YTMusicWP
             UpdateGreetingText();
 
             BackgroundMediaPlayer.MessageReceivedFromBackground += BackgroundMediaPlayer_MessageReceivedFromBackground;
-            Services.MemoryHelper.HighMemoryPressure += MemoryHelper_HighMemoryPressure;
-            HardwareButtons.BackPressed += HardwareButtons_BackPressed;
+            SystemNavigationManager.GetForCurrentView().BackRequested += Navigation_BackRequested;
             NetworkInformation.NetworkStatusChanged += NetworkInformation_NetworkStatusChanged;
 
             Application.Current.Suspending += Current_Suspending;
@@ -292,6 +289,50 @@ namespace YTMusicWP
             InitializeHomePullToRefresh();
             CleanupOrphanedTempFilesAsync();
             InitializeListenTogether();
+        }
+
+        private Windows.UI.ViewManagement.ApplicationView _shellView;
+
+        private void ShellLayout_Loaded(object sender, RoutedEventArgs e)
+        {
+            if (_shellView != null) return;
+
+            _shellView = Windows.UI.ViewManagement.ApplicationView.GetForCurrentView();
+            _shellView.VisibleBoundsChanged += ShellView_VisibleBoundsChanged;
+            Window.Current.SizeChanged += ShellWindow_SizeChanged;
+            UpdateShellBottomInset();
+        }
+
+        private void ShellLayout_Unloaded(object sender, RoutedEventArgs e)
+        {
+            if (_shellView == null) return;
+
+            _shellView.VisibleBoundsChanged -= ShellView_VisibleBoundsChanged;
+            Window.Current.SizeChanged -= ShellWindow_SizeChanged;
+            _shellView = null;
+        }
+
+        private void ShellView_VisibleBoundsChanged(Windows.UI.ViewManagement.ApplicationView sender, object args)
+        {
+            UpdateShellBottomInset();
+        }
+
+        private void ShellWindow_SizeChanged(object sender, Windows.UI.Core.WindowSizeChangedEventArgs e)
+        {
+            UpdateShellBottomInset();
+        }
+
+        private void UpdateShellBottomInset()
+        {
+            if (_shellView == null) return;
+
+            var windowBounds = Window.Current.Bounds;
+            var visibleBounds = _shellView.VisibleBounds;
+            if (visibleBounds.Height <= 0) return;
+
+            // CoreWindow bounds include the area behind the on-screen navigation bar.
+            double inset = Math.Max(0, windowBounds.Bottom - visibleBounds.Bottom);
+            ShellLayout.Margin = new Thickness(0, 0, 0, inset);
         }
 
         private async void CleanupOrphanedTempFilesAsync()
@@ -517,7 +558,6 @@ namespace YTMusicWP
 
                 // Navigation, home headers and the search bar get their text from their x:Uid resources
                 // (Strings/<language>/Resources.resw), so only what is built in code needs doing here
-                if (ShortsView != null) UpdateSamplesLocalizedText();
 
                 // Chips carry mood names and search filters, which are built from arrays in code
                 UpdateDefaultHomeChips();
@@ -603,8 +643,6 @@ namespace YTMusicWP
             // 512MB phones reclaim memory by terminating suspended apps, largest first: shrink before going to sleep
             try
             {
-                if (_shortsIsOpen) ReleaseSampleVideoForSuspend();
-                StopAnimatedArtwork();
                 StopPlaybackTrackingSession();
                 Services.MemoryHelper.TrimMemory();
                 Services.MemoryHelper.Mark("Suspended");
@@ -655,8 +693,6 @@ namespace YTMusicWP
                     }
 
                     // The Samples video was released on suspend: reload the clip that was on screen
-                    if (_shortsIsOpen) ResumeSampleVideoAfterSuspend();
-                    UpdateAnimatedArtwork();
 
                     await FlushPendingHistoryAsync();
                     ScrobblePendingLastFm();
@@ -865,13 +901,6 @@ namespace YTMusicWP
                     // Plays logged while the app was closed go to Last.fm; new releases of followed artists show on Home
                     AfterStartupSettles(15000, ScrobblePendingLastFm);
                     AfterStartupSettles(20000, CheckNewReleasesAsync);
-                    AfterStartupSettles(18000, () =>
-                    {
-                        if (Services.AppUpdateService.AutoCheckEnabled)
-                        {
-                            var ignoredUpdate = CheckForAppUpdateAsync(userInitiated: false);
-                        }
-                    });
                 }
 
                 // Handle Secondary Tile deep link

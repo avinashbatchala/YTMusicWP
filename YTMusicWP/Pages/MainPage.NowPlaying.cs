@@ -138,7 +138,6 @@ namespace YTMusicWP
         {
             Services.MemoryHelper.Mark("NowPlaying");
             _isClosingNowPlaying = false;
-            _nowPlayingShownAt = DateTime.UtcNow;
             // Keep underlying SearchBox out of tab/focus resolution while Now Playing overlays main tabs
             if (SearchBox != null) SearchBox.IsTabStop = false;
             // Also covers the view having been collapsed directly (Go to artist): the slide-up then starts off-screen again
@@ -171,7 +170,6 @@ namespace YTMusicWP
             {
                 UpdateNowPlayingGradient(currentTrack.Title, currentTrack.ChannelName, currentTrack.ThumbnailUrl);
             }
-            UpdateAnimatedArtwork();
         }
         private async void RestoreSearchBoxFocus()
         {
@@ -185,7 +183,6 @@ namespace YTMusicWP
 
         private void CloseNowPlaying_Click(object sender, RoutedEventArgs e)
         {
-            StopAnimatedArtwork();
             StopLyricsStagger();
             StopLyricsFocusTransitions();
             ResetLyricsAutoHideToVisible(stopTimer: true);
@@ -303,21 +300,6 @@ namespace YTMusicWP
             catch { }
         }
 
-        private void DotPlayer_Tapped(object sender, TappedRoutedEventArgs e)
-        {
-            NowPlayingPivot.SelectedIndex = 0;
-        }
-
-        private void DotLyrics_Tapped(object sender, TappedRoutedEventArgs e)
-        {
-            NowPlayingPivot.SelectedIndex = 1;
-        }
-
-        private void DotQueue_Tapped(object sender, TappedRoutedEventArgs e)
-        {
-            NowPlayingPivot.SelectedIndex = 2;
-        }
-
         private void QueueButton_Click(object sender, RoutedEventArgs e)
         {
             if (NowPlayingPivot.SelectedIndex == 2)
@@ -344,10 +326,6 @@ namespace YTMusicWP
         private void NowPlayingPivot_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             int idx = NowPlayingPivot.SelectedIndex;
-            UpdateAnimatedArtwork(); // the artwork only plays on the player page
-            DotPlayer.Opacity = idx == 0 ? 1.0 : 0.3;
-            DotLyrics.Opacity = idx == 1 ? 1.0 : 0.3;
-            DotQueue.Opacity  = idx == 2 ? 1.0 : 0.3;
             MiniLyricCanvas.Opacity = idx == 0 ? 1.0 : 0.0;
 
             if (QueueIcon != null)
@@ -407,7 +385,6 @@ namespace YTMusicWP
             UpdateWordTimerState();
             UpdateAppleMusicLyricsPadding();
             UpdateLyricsAutoHideForCurrentTab();
-            UpdateCanvasControlsAutoHideState();
         }
 
         private void SlideDownStoryboard_Completed(object sender, object e)
@@ -625,7 +602,6 @@ namespace YTMusicWP
                 }
                 else
                 {
-                    StopAnimatedArtwork();
                     ResetLyricsAutoHideToVisible(stopTimer: true);
                     NowPlayingView.Visibility = Visibility.Collapsed;
                     UpdateStatusBarColor(false, animate: false);
@@ -653,7 +629,6 @@ namespace YTMusicWP
 
             if (!string.IsNullOrEmpty(artistName))
             {
-                StopAnimatedArtwork();
                 ResetLyricsAutoHideToVisible(stopTimer: true);
                 NowPlayingView.Visibility = Visibility.Collapsed;
                 UpdateStatusBarColor(false, animate: false);
@@ -979,15 +954,6 @@ namespace YTMusicWP
         #region Apple Music NowPlaying Logic (Task 5)
         private void ApplyNowPlayingStyle()
         {
-            var styleVal = Windows.Storage.ApplicationData.Current.LocalSettings.Values["NowPlayingStyle"];
-            int npStyle = 0;
-            if (styleVal != null)
-            {
-                if (styleVal is int) npStyle = (int)styleVal;
-                else if (styleVal is string) int.TryParse((string)styleVal, out npStyle);
-            }
-            _isAppleMusicStyle = (npStyle == 1);
-
             var amVis = _isAppleMusicStyle ? Visibility.Visible : Visibility.Collapsed;
             var spVis = _isAppleMusicStyle ? Visibility.Collapsed : Visibility.Visible;
 
@@ -1146,7 +1112,6 @@ namespace YTMusicWP
             UpdateWordTimerState();
             UpdateAppleMusicLyricsPadding();
             UpdateLyricsAutoHideForCurrentTab();
-            UpdateCanvasControlsAutoHideState();
 
             if (NowPlayingView != null && NowPlayingView.Visibility == Visibility.Visible)
             {

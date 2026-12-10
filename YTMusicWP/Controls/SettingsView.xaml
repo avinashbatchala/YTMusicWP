@@ -35,11 +35,11 @@
         <!-- Header -->
         <Grid Grid.Row="0" Margin="20,39,15,0">
             <StackPanel VerticalAlignment="Center">
-                <TextBlock x:Uid="Settings_Title" Text="Settings" FontSize="26" FontFamily="{StaticResource MontserratBold}" FontWeight="Bold" Foreground="White"/>
-                <TextBlock x:Uid="Settings_Subtitle" Text="Customize your experience" FontSize="12" Foreground="#666" Margin="0,2,0,0"/>
+                <TextBlock x:Uid="Settings_Title" Text="Settings" FontSize="26" FontWeight="SemiLight" Foreground="White"/>
+                <TextBlock x:Uid="Settings_Subtitle" Text="Customize your experience" FontSize="12" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
             </StackPanel>
             <Button Click="Close_Click" Style="{StaticResource IconButtonStyle}" HorizontalAlignment="Right" Width="40" Height="40" VerticalAlignment="Top">
-                <Border Background="{StaticResource SurfaceAltBrush}" CornerRadius="20" Width="36" Height="36">
+                <Border Background="{StaticResource SurfaceAltBrush}" Width="36" Height="36">
                     <Viewbox Width="14" Height="14"><Path Data="M19,6.41L17.59,5 12,10.59 6.41,5 5,6.41 10.59,12 5,17.59 6.41,19 12,13.41 17.59,19 19,17.59 13.41,12Z" Fill="#999"/></Viewbox>
                 </Border>
             </Button>
@@ -49,31 +49,31 @@
             <StackPanel Margin="16,0,16,50">
 
                 <!-- ═══════ ACCOUNT SECTION ═══════ -->
-                <Border Background="{StaticResource SurfaceAltBrush}" CornerRadius="16" Margin="0,0,0,16" Padding="18,16">
+                <Border Background="{StaticResource SurfaceAltBrush}" Margin="0,0,0,16" Padding="18,16">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-                            <Border Background="{StaticResource BrandGreenBrush}" CornerRadius="12" Width="28" Height="28" Margin="0,0,10,0">
+                            <Border Background="{StaticResource BrandGreenBrush}" Width="28" Height="28" Margin="0,0,10,0">
                                 <TextBlock Text="&#xE13D;" FontFamily="Segoe UI Symbol" FontSize="13" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                             <TextBlock x:Uid="Settings_Account" Text="Account" FontSize="16" FontFamily="{StaticResource MontserratSemiBold}" Foreground="White" VerticalAlignment="Center"/>
                         </StackPanel>
 
                         <!-- Hidden: OAuth credentials (auto-filled by app) -->
-                        <Border Background="{StaticResource SurfaceElevated2Brush}" CornerRadius="10" Margin="0,0,0,10" Visibility="Collapsed">
+                        <Border Background="{StaticResource SurfaceElevated2Brush}" Margin="0,0,0,10" Visibility="Collapsed">
                             <TextBox x:Name="ClientIdTextBox" x:FieldModifier="internal" PlaceholderText="Client ID..." Style="{StaticResource DarkTextBoxStyle}"/>
                         </Border>
-                        <Border Background="{StaticResource SurfaceElevated2Brush}" CornerRadius="10" Margin="0,0,0,10" Visibility="Collapsed">
+                        <Border Background="{StaticResource SurfaceElevated2Brush}" Margin="0,0,0,10" Visibility="Collapsed">
                             <TextBox x:Name="ClientSecretTextBox" x:FieldModifier="internal" PlaceholderText="Client Secret..." Style="{StaticResource DarkTextBoxStyle}"/>
                         </Border>
 
                         <!-- NOT LOGGED IN state -->
                         <StackPanel x:Name="AccountSignedOutPanel" x:FieldModifier="internal">
-                            <TextBlock x:Uid="Settings_SignInHint" Text="Sign in to sync liked songs, playlists, and subscriptions." Foreground="#777" FontSize="12" Margin="0,0,0,14" TextWrapping="Wrap"/>
+                            <TextBlock x:Uid="Settings_SignInHint" Text="Sign in to sync liked songs, playlists, and subscriptions." Foreground="{StaticResource TextMutedBrush}" FontSize="12" Margin="0,0,0,14" TextWrapping="Wrap"/>
                             <Button Click="LoginCookie_Click" Style="{StaticResource CategoryButtonStyle}" Height="46" Margin="0,0,0,8">
-                                <Border CornerRadius="12">
+                                <Border>
                                     <Border.Background>
                                         <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                            <GradientStop Color="#1DB954" Offset="0"/>
+                                            <GradientStop Color="#36A9F5" Offset="0"/>
                                             <GradientStop Color="#1ED760" Offset="1"/>
                                         </LinearGradientBrush>
                                     </Border.Background>
@@ -84,7 +84,7 @@
                                 </Border>
                             </Button>
                             <Button Click="LoginGoogle_Click" Style="{StaticResource CategoryButtonStyle}" Height="40">
-                                <Border CornerRadius="12" Background="#333">
+                                <Border Background="#333">
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <TextBlock Text="&#xE15B;" FontFamily="Segoe UI Symbol" FontSize="14" Foreground="#999" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                         <TextBlock x:Uid="SignIn_TvCode" Text="Sign in with TV Code" FontFamily="{StaticResource MontserratSemiBold}" FontSize="13" Foreground="#999" VerticalAlignment="Center"/>
@@ -95,13 +95,13 @@
 
                         <!-- LOGGED IN state -->
                         <StackPanel x:Name="AccountSignedInPanel" x:FieldModifier="internal" Visibility="Collapsed">
-                            <Border Background="{StaticResource SurfaceCardBrush}" CornerRadius="12" Padding="14,12" Margin="0,0,0,10">
+                            <Border Background="{StaticResource SurfaceCardBrush}" Padding="14,12" Margin="0,0,0,10">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Border Background="{StaticResource BrandGreenBrush}" CornerRadius="16" Width="32" Height="32" Margin="0,0,12,0">
+                                    <Border Background="{StaticResource BrandGreenBrush}" Width="32" Height="32" Margin="0,0,12,0">
                                         <TextBlock Text="✓" FontSize="16" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
@@ -118,7 +118,7 @@
                             </StackPanel>
 
                             <Button Click="AddAccount_Click" Style="{StaticResource CategoryButtonStyle}" Margin="0,0,0,8" Height="42">
-                                <Border Background="{StaticResource SurfaceCardBrush}" CornerRadius="12">
+                                <Border Background="{StaticResource SurfaceCardBrush}">
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <TextBlock Text="&#xE109;" FontFamily="Segoe UI Symbol" FontSize="15" Foreground="{StaticResource BrandGreenBrush}" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                         <TextBlock x:Uid="Settings_AddAccount" Text="Add account" FontFamily="{StaticResource MontserratSemiBold}" FontWeight="SemiBold" FontSize="14" Foreground="White" VerticalAlignment="Center"/>
@@ -127,7 +127,7 @@
                             </Button>
 
                             <Button x:Name="SyncNowBtn" x:FieldModifier="internal" Click="SyncNow_Click" Style="{StaticResource CategoryButtonStyle}" Margin="0,0,0,8" Height="42">
-                                <Border Background="{StaticResource SurfaceCardBrush}" CornerRadius="12">
+                                <Border Background="{StaticResource SurfaceCardBrush}">
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <TextBlock Text="&#xE117;" FontFamily="Segoe UI Symbol" FontSize="15" Foreground="{StaticResource BrandGreenBrush}" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                         <TextBlock x:Uid="Settings_SyncNow" Text="Sync Now" FontFamily="{StaticResource MontserratSemiBold}" FontWeight="SemiBold" FontSize="14" Foreground="White" VerticalAlignment="Center"/>
@@ -136,7 +136,7 @@
                             </Button>
 
                             <Button Click="LogoutGoogle_Click" Style="{StaticResource CategoryButtonStyle}" Margin="0,0,0,0" Height="40">
-                                <Border Background="#2A1215" CornerRadius="12">
+                                <Border Background="#2A1215">
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <TextBlock x:Name="SignOutText" x:FieldModifier="internal" Text="Sign Out" FontFamily="{StaticResource MontserratSemiBold}" FontSize="13" Foreground="#FF6B6B" VerticalAlignment="Center"/>
                                     </StackPanel>
@@ -148,15 +148,15 @@
 
                 <!-- ═══════ REGION ═══════ -->
 
-                <Border Background="{StaticResource SurfaceAltBrush}" CornerRadius="16" Margin="0,0,0,16" Padding="18,16">
+                <Border Background="{StaticResource SurfaceAltBrush}" Margin="0,0,0,16" Padding="18,16">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-                            <Border Background="#3B82F6" CornerRadius="12" Width="28" Height="28" Margin="0,0,10,0">
+                            <Border Background="#3B82F6" Width="28" Height="28" Margin="0,0,10,0">
                                 <TextBlock Text="&#xE128;" FontFamily="Segoe UI Symbol" FontSize="13" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                             <TextBlock x:Uid="Settings_LanguageLocation" Text="Language &amp; Location" FontSize="16" FontFamily="{StaticResource MontserratSemiBold}" Foreground="White" VerticalAlignment="Center"/>
                         </StackPanel>
-                        <TextBlock x:Uid="Settings_LocationLabel" Text="Location (affects trending music &amp; charts)" Foreground="#777" FontSize="12" Margin="0,0,0,8"/>
+                        <TextBlock x:Uid="Settings_LocationLabel" Text="Location (affects trending music &amp; charts)" Foreground="{StaticResource TextMutedBrush}" FontSize="12" Margin="0,0,0,8"/>
                         <ComboBox x:Name="RegionComboBox" x:FieldModifier="internal" Background="{StaticResource SurfaceCardBrush}" Foreground="White" BorderThickness="0" HorizontalAlignment="Stretch" Margin="0,0,0,16">
                             <ComboBoxItem x:Uid="Settings_RegionAuto" Content="Auto-detect" Tag="AUTO"/>
                             <ComboBoxItem x:Uid="Settings_RegionWorldwide" Content="Worldwide" Tag=""/>
@@ -251,7 +251,7 @@
                             <ComboBoxItem Content="Yemen (YE)" Tag="YE"/>
                         </ComboBox>
 
-                        <TextBlock Text="Content language (YouTube titles &amp; labels)" x:Uid="Settings_ContentLanguageLabel" Foreground="#777" FontSize="12" Margin="0,0,0,8"/>
+                        <TextBlock Text="Content language (YouTube titles &amp; labels)" x:Uid="Settings_ContentLanguageLabel" Foreground="{StaticResource TextMutedBrush}" FontSize="12" Margin="0,0,0,8"/>
                         <ComboBox x:Name="LanguageComboBox" x:FieldModifier="internal" Background="{StaticResource SurfaceCardBrush}" Foreground="White" BorderThickness="0" HorizontalAlignment="Stretch">
                             <ComboBoxItem Content="Auto (match location)" Tag="AUTO"/>
                             <ComboBoxItem Content="Afrikaans" Tag="af"/>
@@ -338,7 +338,7 @@
                             <ComboBoxItem Content="isiZulu (Zulu)" Tag="zu"/>
                         </ComboBox>
 
-                        <TextBlock Text="App language (interface)" x:Uid="Settings_AppLanguageLabel" Foreground="#777" FontSize="12" Margin="0,14,0,8"/>
+                        <TextBlock Text="App language (interface)" x:Uid="Settings_AppLanguageLabel" Foreground="{StaticResource TextMutedBrush}" FontSize="12" Margin="0,14,0,8"/>
                         <ComboBox x:Name="AppLanguageComboBox" x:FieldModifier="internal" Background="{StaticResource SurfaceCardBrush}" Foreground="White" BorderThickness="0" HorizontalAlignment="Stretch">
                             <ComboBoxItem x:Uid="Settings_AppLanguageAuto" Content="Auto (device language)" Tag="AUTO"/>
                             <!-- Shown in their own language on purpose: nobody wants to hunt for "italiano" under "Italian" -->
@@ -346,15 +346,15 @@
                             <ComboBoxItem Content="Italiano" Tag="it-IT"/>
                             <ComboBoxItem Content="Tiếng Việt" Tag="vi-VN"/>
                         </ComboBox>
-                        <TextBlock Text="The app follows the phone's language unless you pick one here. Changing it needs a restart." x:Uid="Settings_AppLanguageHint" Foreground="#555" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                        <TextBlock Text="The app follows the phone's language unless you pick one here. Changing it needs a restart." x:Uid="Settings_AppLanguageHint" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap"/>
                     </StackPanel>
                 </Border>
 
                 <!-- ═══════ PLAYBACK ═══════ -->
-                <Border Background="{StaticResource SurfaceAltBrush}" CornerRadius="16" Margin="0,0,0,16" Padding="18,16">
+                <Border Background="{StaticResource SurfaceAltBrush}" Margin="0,0,0,16" Padding="18,16">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
-                            <Border Background="#A855F7" CornerRadius="12" Width="28" Height="28" Margin="0,0,10,0">
+                            <Border Background="#A855F7" Width="28" Height="28" Margin="0,0,10,0">
                                 <TextBlock Text="&#xE142;" FontFamily="Segoe UI Symbol" FontSize="13" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                             <TextBlock x:Uid="Settings_Playback" Text="Playback" FontSize="16" FontFamily="{StaticResource MontserratSemiBold}" Foreground="White" VerticalAlignment="Center"/>
@@ -372,7 +372,7 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
                                 <TextBlock x:Uid="Settings_Autoplay" Text="Autoplay" Foreground="White" FontSize="15" FontFamily="{StaticResource MontserratSemiBold}"/>
-                                <TextBlock x:Uid="Settings_AutoplayDesc" Text="Play similar songs when queue ends" Foreground="#555" FontSize="11" Margin="0,2,0,0"/>
+                                <TextBlock x:Uid="Settings_AutoplayDesc" Text="Play similar songs when queue ends" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,2,0,0"/>
                             </StackPanel>
                             <ToggleSwitch x:Name="AutoplayToggle" x:FieldModifier="internal" Grid.Column="1" IsOn="True" OnContent="" OffContent="" VerticalAlignment="Center"/>
                         </Grid>
@@ -386,24 +386,12 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
                                 <TextBlock x:Uid="Settings_Gapless" Text="Gapless Playback" Foreground="White" FontSize="15" FontFamily="{StaticResource MontserratSemiBold}"/>
-                                <TextBlock x:Uid="Settings_GaplessDesc" Text="No silence between tracks" Foreground="#555" FontSize="11" Margin="0,2,0,0"/>
+                                <TextBlock x:Uid="Settings_GaplessDesc" Text="No silence between tracks" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,2,0,0"/>
                             </StackPanel>
                             <ToggleSwitch x:Name="GaplessToggle" x:FieldModifier="internal" Grid.Column="1" IsOn="True" OnContent="" OffContent="" VerticalAlignment="Center"/>
                         </Grid>
                         <Rectangle Height="1" Fill="#252525" Margin="0,8,0,8"/>
 
-                        <!-- Animated Artwork -->
-                        <Grid Margin="0,0,0,4">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <StackPanel VerticalAlignment="Center">
-                                <TextBlock x:Uid="Settings_AnimatedArtwork" Text="Animated Artwork" Foreground="White" FontSize="15" FontFamily="{StaticResource MontserratSemiBold}"/>
-                                <TextBlock x:Uid="Settings_AnimatedArtworkDesc" Text="Moving album covers in Now Playing (~2 MB per album)" Foreground="#555" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"/>
-                            </StackPanel>
-                            <ToggleSwitch x:Name="AnimatedArtworkToggle" x:FieldModifier="internal" Grid.Column="1" IsOn="False" OnContent="" OffContent="" VerticalAlignment="Center"/>
-                        </Grid>
                         <Rectangle Height="1" Fill="#252525" Margin="0,8,0,8"/>
 
                         <!-- Normalize Volume -->
@@ -414,7 +402,7 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
                                 <TextBlock x:Uid="Settings_NormalizeVolume" Text="Normalize Volume" Foreground="White" FontSize="15" FontFamily="{StaticResource MontserratSemiBold}"/>
-                                <TextBlock x:Uid="Settings_NormalizeVolumeDesc" Text="Set the same volume for all songs" Foreground="#555" FontSize="11" Margin="0,2,0,0"/>
+                                <TextBlock x:Uid="Settings_NormalizeVolumeDesc" Text="Set the same volume for all songs" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,2,0,0"/>
                             </StackPanel>
                             <ToggleSwitch x:Name="NormalizeVolumeToggle" x:FieldModifier="internal" Grid.Column="1" IsOn="False" OnContent="" OffContent="" VerticalAlignment="Center"/>
                         </Grid>
@@ -422,10 +410,10 @@
                 </Border>
 
                 <!-- ═══════ LOCK SCREEN / OLMP ═══════ -->
-                <Border Background="{StaticResource SurfaceAltBrush}" CornerRadius="16" Margin="0,0,0,16" Padding="18,16">
+                <Border Background="{StaticResource SurfaceAltBrush}" Margin="0,0,0,16" Padding="18,16">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
-                            <Border Background="#0EA5E9" CornerRadius="12" Width="28" Height="28" Margin="0,0,10,0">
+                            <Border Background="#0EA5E9" Width="28" Height="28" Margin="0,0,10,0">
                                 <TextBlock Text="&#xE12B;" FontFamily="Segoe UI Symbol" FontSize="13" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                             <TextBlock x:Uid="Settings_OlmpTitle" Text="Lock Screen / OLMP" FontSize="16" FontFamily="{StaticResource MontserratSemiBold}" Foreground="White" VerticalAlignment="Center"/>
@@ -439,7 +427,7 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
                                 <TextBlock x:Uid="Settings_OlmpEnable" Text="OLMP Server (port 8088)" Foreground="White" FontSize="15" FontFamily="{StaticResource MontserratSemiBold}"/>
-                                <TextBlock x:Uid="Settings_OlmpEnableDesc" Text="For Two UI lock screen widget &amp; media controls" Foreground="#555" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                <TextBlock x:Uid="Settings_OlmpEnableDesc" Text="For Two UI lock screen widget &amp; media controls" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                             <ToggleSwitch x:Name="OlmpServerToggle" x:FieldModifier="internal" Grid.Column="1" IsOn="False" OnContent="" OffContent="" VerticalAlignment="Center"/>
                         </Grid>
@@ -456,7 +444,7 @@
                                 <TextBlock x:Name="OlmpStatusText" x:FieldModifier="internal" Text="" Foreground="{StaticResource BrandGreenBrush}" FontSize="13" FontFamily="{StaticResource MontserratSemiBold}" Margin="0,2,0,0"/>
                             </StackPanel>
                             <Button Click="RestartOlmp_Click" Grid.Column="1" Style="{StaticResource CategoryButtonStyle}" Height="36" Padding="12,0" VerticalAlignment="Center">
-                                <Border Background="{StaticResource SurfaceCardBrush}" CornerRadius="10" Padding="10,6">
+                                <Border Background="{StaticResource SurfaceCardBrush}" Padding="10,6">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="&#xE149;" FontFamily="Segoe UI Symbol" FontSize="12" Foreground="White" Margin="0,0,6,0" VerticalAlignment="Center"/>
                                         <TextBlock x:Uid="Settings_OlmpRestart" Text="Restart" FontFamily="{StaticResource MontserratSemiBold}" FontSize="12" Foreground="White" VerticalAlignment="Center"/>
@@ -468,113 +456,35 @@
                 </Border>
 
                 <!-- ═══════ LAST.FM (hidden in builds without API credentials) ═══════ -->
-                <Border x:Name="LastFmSection" x:FieldModifier="internal" Background="{StaticResource SurfaceAltBrush}" CornerRadius="16" Margin="0,0,0,16" Padding="18,16" Visibility="Collapsed">
+                <Border x:Name="LastFmSection" x:FieldModifier="internal" Background="{StaticResource SurfaceAltBrush}" Margin="0,0,0,16" Padding="18,16" Visibility="Collapsed">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-                            <Border Background="#D51007" CornerRadius="12" Width="28" Height="28" Margin="0,0,10,0">
+                            <Border Background="#D51007" Width="28" Height="28" Margin="0,0,10,0">
                                 <TextBlock Text="fm" FontSize="12" FontFamily="{StaticResource MontserratBold}" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                             <TextBlock Text="Last.fm" FontSize="16" FontFamily="{StaticResource MontserratSemiBold}" Foreground="White" VerticalAlignment="Center"/>
                         </StackPanel>
-                        <TextBlock x:Name="LastFmStatusText" x:FieldModifier="internal" Foreground="#777" FontSize="12" Margin="0,0,0,14" TextWrapping="Wrap"
+                        <TextBlock x:Name="LastFmStatusText" x:FieldModifier="internal" Foreground="{StaticResource TextMutedBrush}" FontSize="12" Margin="0,0,0,14" TextWrapping="Wrap"
                                    Text="Scrobble the songs you listen to (played for half their length or 4 minutes) to your Last.fm profile."/>
                         <Button Click="LastFm_Click" Style="{StaticResource CategoryButtonStyle}" Height="46">
-                            <Border Background="#D51007" CornerRadius="12" Height="46">
+                            <Border Background="#D51007" Height="46">
                                 <TextBlock x:Name="LastFmButtonText" x:FieldModifier="internal" Text="Connect Last.fm" FontSize="14" FontFamily="{StaticResource MontserratSemiBold}" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                         </Button>
                     </StackPanel>
                 </Border>
 
-                <!-- ═══════ SPOTIFY CANVAS ═══════ -->
-                <Border Background="{StaticResource SurfaceAltBrush}" CornerRadius="16" Margin="0,0,0,16" Padding="18,16">
-                    <StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-                            <Border Background="#1DB954" CornerRadius="12" Width="28" Height="28" Margin="0,0,10,0">
-                                <TextBlock Text="&#xE189;" FontFamily="Segoe UI Symbol" FontSize="13" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                            <TextBlock x:Uid="Settings_SpotifyCanvasTitle" Text="Spotify Canvas" FontSize="16" FontFamily="{StaticResource MontserratSemiBold}" Foreground="White" VerticalAlignment="Center"/>
-                        </StackPanel>
-
-                        <TextBlock x:Name="SpotifyCanvasStatusText" x:FieldModifier="internal" x:Uid="Settings_SpotifyNotConfigured" Text="Not configured" Foreground="#777" FontSize="12" Margin="0,0,0,12" TextWrapping="Wrap"/>
-
-                        <Grid Margin="0,0,0,4">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <StackPanel VerticalAlignment="Center">
-                                <TextBlock x:Uid="Settings_SpotifyCanvasEnable" Text="Enable Spotify Canvas" Foreground="White" FontSize="15" FontFamily="{StaticResource MontserratSemiBold}"/>
-                                <TextBlock x:Uid="Settings_SpotifyCanvasEnableDesc" Text="Looping Canvas videos via direct device TLS" Foreground="#555" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"/>
-                            </StackPanel>
-                            <ToggleSwitch x:Name="SpotifyCanvasToggle" x:FieldModifier="internal" Grid.Column="1" IsOn="True" OnContent="" OffContent="" VerticalAlignment="Center"/>
-                        </Grid>
-                        <Rectangle Height="1" Fill="#252525" Margin="0,8,0,8"/>
-
-                        <Grid Margin="0,0,0,12">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <StackPanel VerticalAlignment="Center">
-                                <TextBlock x:Uid="Settings_SpotifyCanvasPriority" Text="Prefer Canvas first" Foreground="White" FontSize="15" FontFamily="{StaticResource MontserratSemiBold}"/>
-                                <TextBlock x:Uid="Settings_SpotifyCanvasPriorityDesc" Text="Try Spotify Canvas before Apple Music artwork" Foreground="#555" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"/>
-                            </StackPanel>
-                            <ToggleSwitch x:Name="SpotifyCanvasPriorityToggle" x:FieldModifier="internal" Grid.Column="1" IsOn="True" OnContent="" OffContent="" VerticalAlignment="Center"/>
-                        </Grid>
-
-                        <TextBlock x:Uid="Settings_SpotifySpDcLabel" Text="Spotify sp_dc cookie" Foreground="#888" FontSize="11" FontFamily="{StaticResource MontserratBold}" Margin="0,0,0,6"/>
-                        <Border Background="{StaticResource SurfaceElevated2Brush}" CornerRadius="10" Margin="0,0,0,10">
-                            <TextBox x:Name="SpotifySpDcTextBox" x:FieldModifier="internal" x:Uid="Settings_SpotifySpDcInput" PlaceholderText="Paste sp_dc value from open.spotify.com..." Style="{StaticResource DarkTextBoxStyle}"/>
-                        </Border>
-
-                        <Grid Margin="0,0,0,8">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="10"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <Button x:Name="SpotifySaveSpDcBtn" x:FieldModifier="internal" Grid.Column="0" Click="SpotifySaveSpDc_Click" Style="{StaticResource CategoryButtonStyle}" Height="42">
-                                <Border Background="#1DB954" CornerRadius="10">
-                                    <TextBlock x:Uid="Settings_SpotifySaveVerify" Text="Save &amp; Verify" FontSize="13" FontFamily="{StaticResource MontserratBold}" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                </Border>
-                            </Button>
-                            <Button Grid.Column="2" Click="SpotifyClearSpDc_Click" Style="{StaticResource CategoryButtonStyle}" Height="42" Padding="14,0">
-                                <Border Background="#2A1215" CornerRadius="10" Padding="14,0">
-                                    <TextBlock x:Uid="Settings_SpotifyClear" Text="Clear" FontSize="13" FontFamily="{StaticResource MontserratSemiBold}" Foreground="#FF6B6B" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                </Border>
-                            </Button>
-                        </Grid>
-
-                        <TextBlock x:Uid="Settings_SpotifyHint" Text="Note: WP8.1 WebView cannot pass Spotify's login TLS. Copy sp_dc from open.spotify.com on PC/another browser (use a spare Free account)." Foreground="#555" FontSize="11" TextWrapping="Wrap"/>
-                    </StackPanel>
-                </Border>
 
 
                 <!-- ═══════ APPEARANCE ═══════ -->
-                <Border Background="{StaticResource SurfaceAltBrush}" CornerRadius="16" Margin="0,0,0,16" Padding="18,16">
+                <Border Background="{StaticResource SurfaceAltBrush}" Margin="0,0,0,16" Padding="18,16">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
-                            <Border Background="#EC4899" CornerRadius="12" Width="28" Height="28" Margin="0,0,10,0">
+                            <Border Background="#EC4899" Width="28" Height="28" Margin="0,0,10,0">
                                 <TextBlock Text="&#xE2B1;" FontFamily="Segoe UI Symbol" FontSize="13" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                             <TextBlock x:Uid="Settings_Appearance" Text="Appearance" FontSize="16" FontFamily="{StaticResource MontserratSemiBold}" Foreground="White" VerticalAlignment="Center"/>
                         </StackPanel>
-
-                        <Grid Margin="0,0,0,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <StackPanel VerticalAlignment="Center">
-                                <TextBlock x:Uid="Settings_NowPlayingStyle" Text="Now Playing Style" Foreground="White" FontSize="15" FontFamily="{StaticResource MontserratSemiBold}"/>
-                                <TextBlock x:Uid="Settings_NowPlayingStyleDesc" Text="Visual style for the player screen" Foreground="#555" FontSize="11" Margin="0,2,0,0"/>
-                            </StackPanel>
-                            <ComboBox x:Name="NowPlayingStyleComboBox" x:FieldModifier="internal" Grid.Column="1" Background="{StaticResource SurfaceCardBrush}" Foreground="White" BorderThickness="0" Width="160" VerticalAlignment="Center">
-                                <ComboBoxItem x:Uid="Settings_StyleDefault" Content="Default (Gradient)" Tag="0" IsSelected="True"/>
-                                <ComboBoxItem x:Uid="Settings_StyleAppleMusic" Content="Apple Music (Blur)" Tag="1"/>
-                            </ComboBox>
-                        </Grid>
 
                         <Rectangle Height="1" Fill="#252525" Margin="0,10,0,10"/>
 
@@ -586,7 +496,7 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
                                 <TextBlock x:Uid="Settings_StartupAnimation" Text="Startup Animation" Foreground="White" FontSize="15" FontFamily="{StaticResource MontserratSemiBold}"/>
-                                <TextBlock x:Uid="Settings_StartupAnimationDesc" Text="Play animated logo on app launch" Foreground="#555" FontSize="11" Margin="0,2,0,0"/>
+                                <TextBlock x:Uid="Settings_StartupAnimationDesc" Text="Play animated logo on app launch" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,2,0,0"/>
                             </StackPanel>
                             <ToggleSwitch x:Name="SplashAnimationToggle" x:FieldModifier="internal" Grid.Column="1" IsOn="True" OnContent="" OffContent="" VerticalAlignment="Center"/>
                         </Grid>
@@ -595,17 +505,17 @@
 
 
                 <!-- ═══════ LISTEN TOGETHER ═══════ -->
-                <Border Background="{StaticResource SurfaceAltBrush}" CornerRadius="16" Margin="0,0,0,16" Padding="18,16">
+                <Border Background="{StaticResource SurfaceAltBrush}" Margin="0,0,0,16" Padding="18,16">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
-                            <Border Background="#00E5FF" CornerRadius="12" Width="28" Height="28" Margin="0,0,10,0">
+                            <Border Background="#00E5FF" Width="28" Height="28" Margin="0,0,10,0">
                                 <TextBlock Text="&#xE125;" FontFamily="Segoe UI Symbol" FontSize="13" Foreground="#0F0F0F" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                             <TextBlock x:Uid="Settings_ListenTogether" Text="Listen Together" FontSize="16" FontFamily="{StaticResource MontserratSemiBold}" Foreground="White" VerticalAlignment="Center"/>
                         </StackPanel>
-                        <TextBlock x:Uid="Settings_ListenTogetherDesc" Text="Sync playback in real-time with friends across WP8.1, Android, and PC." Foreground="#777" FontSize="12" Margin="0,0,0,12" TextWrapping="Wrap"/>
+                        <TextBlock x:Uid="Settings_ListenTogetherDesc" Text="Sync playback in real-time with friends across WP8.1, Android, and PC." Foreground="{StaticResource TextMutedBrush}" FontSize="12" Margin="0,0,0,12" TextWrapping="Wrap"/>
                         <Button Click="ListenTogether_Click" Style="{StaticResource CategoryButtonStyle}" Height="42">
-                            <Border Background="{StaticResource SurfaceCardBrush}" CornerRadius="12">
+                            <Border Background="{StaticResource SurfaceCardBrush}">
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <SymbolIcon Symbol="People" Foreground="{StaticResource AccentCyanBrush}" Margin="0,0,8,0"/>
                                     <TextBlock x:Uid="Settings_OpenListenTogether" Text="Open Listen Together" FontFamily="{StaticResource MontserratSemiBold}" FontWeight="SemiBold" FontSize="14" Foreground="White" VerticalAlignment="Center"/>
@@ -617,10 +527,10 @@
 
 
                 <!-- ═══════ LIVE TILE (START SCREEN) ═══════ -->
-                <Border Background="{StaticResource SurfaceAltBrush}" CornerRadius="16" Margin="0,0,0,16" Padding="18,16">
+                <Border Background="{StaticResource SurfaceAltBrush}" Margin="0,0,0,16" Padding="18,16">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
-                            <Border Background="#0078D7" CornerRadius="12" Width="28" Height="28" Margin="0,0,10,0">
+                            <Border Background="#0078D7" Width="28" Height="28" Margin="0,0,10,0">
                                 <TextBlock Text="&#xE17C;" FontFamily="Segoe UI Symbol" FontSize="13" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                             <TextBlock x:Uid="Settings_LiveTile" Text="Live Tile (Start Screen)" FontSize="16" FontFamily="{StaticResource MontserratSemiBold}" Foreground="White" VerticalAlignment="Center"/>
@@ -634,7 +544,7 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
                                 <TextBlock x:Uid="Settings_LiveTileDynamic" Text="Dynamic Live Tile" Foreground="White" FontSize="15" FontFamily="{StaticResource MontserratSemiBold}"/>
-                                <TextBlock x:Uid="Settings_LiveTileDynamicDesc" Text="Flip &amp; cycle music artwork on Start screen" Foreground="#555" FontSize="11" Margin="0,2,0,0"/>
+                                <TextBlock x:Uid="Settings_LiveTileDynamicDesc" Text="Flip &amp; cycle music artwork on Start screen" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,2,0,0"/>
                             </StackPanel>
                             <ToggleSwitch x:Name="LiveTileToggle" x:FieldModifier="internal" Grid.Column="1" IsOn="True" OnContent="" OffContent="" VerticalAlignment="Center"/>
                         </Grid>
@@ -648,7 +558,7 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
                                 <TextBlock x:Uid="Settings_DisplayMode" Text="Display Mode" Foreground="White" FontSize="15" FontFamily="{StaticResource MontserratSemiBold}"/>
-                                <TextBlock x:Uid="Settings_DisplayModeDesc" Text="Choose what appears on Live Tile" Foreground="#555" FontSize="11" Margin="0,2,0,0"/>
+                                <TextBlock x:Uid="Settings_DisplayModeDesc" Text="Choose what appears on Live Tile" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,2,0,0"/>
                             </StackPanel>
                             <ComboBox x:Name="LiveTileModeComboBox" x:FieldModifier="internal" Grid.Column="1" Background="{StaticResource SurfaceCardBrush}" Foreground="White" BorderThickness="0" Width="140" VerticalAlignment="Center">
                                 <ComboBoxItem x:Uid="Settings_TileModeNowPlayingRecs" Content="Now Playing &amp; Recs" Tag="0"/>
@@ -666,7 +576,7 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
                                 <TextBlock x:Uid="Settings_CycleSpeed" Text="Cycle Speed" Foreground="White" FontSize="15" FontFamily="{StaticResource MontserratSemiBold}"/>
-                                <TextBlock x:Uid="Settings_CycleSpeedDesc" Text="Pace of Live Tile rotation &amp; flips" Foreground="#555" FontSize="11" Margin="0,2,0,0"/>
+                                <TextBlock x:Uid="Settings_CycleSpeedDesc" Text="Pace of Live Tile rotation &amp; flips" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,2,0,0"/>
                             </StackPanel>
                             <ComboBox x:Name="LiveTileSpeedComboBox" x:FieldModifier="internal" Grid.Column="1" Background="{StaticResource SurfaceCardBrush}" Foreground="White" BorderThickness="0" Width="140" VerticalAlignment="Center">
                                 <ComboBoxItem x:Uid="Settings_TileSpeedCalm" Content="Calm (Slow)" Tag="0"/>
@@ -679,12 +589,12 @@
 
 
                 <!-- ═══════ STORAGE & CACHE MANAGEMENT ═══════ -->
-                <Border Background="{StaticResource SurfaceAltBrush}" CornerRadius="16" Margin="0,0,0,16" Padding="18,16">
+                <Border Background="{StaticResource SurfaceAltBrush}" Margin="0,0,0,16" Padding="18,16">
                     <StackPanel>
                         <!-- Header with Refresh Button -->
                         <Grid Margin="0,0,0,14">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <Border Background="#3B82F6" CornerRadius="12" Width="28" Height="28" Margin="0,0,10,0">
+                                <Border Background="#3B82F6" Width="28" Height="28" Margin="0,0,10,0">
                                     <TextBlock Text="&#xE14E;" FontFamily="Segoe UI Symbol" FontSize="13" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                                 <TextBlock x:Uid="Settings_Storage" Text="Storage &amp; Cache" FontSize="16" FontFamily="{StaticResource MontserratSemiBold}" Foreground="White" VerticalAlignment="Center"/>
@@ -695,7 +605,7 @@
                         </Grid>
 
                         <!-- Total Storage Banner Card -->
-                        <Border Background="{StaticResource SurfaceCardBrush}" CornerRadius="12" Padding="14,12" Margin="0,0,0,14">
+                        <Border Background="{StaticResource SurfaceCardBrush}" Padding="14,12" Margin="0,0,0,14">
                             <Grid>
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock x:Uid="Settings_TotalStorage" Text="TOTAL APP STORAGE" FontSize="10" FontFamily="{StaticResource MontserratBold}" Foreground="#888"/>
@@ -712,7 +622,7 @@
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <TextBlock Text="&#xE189;" FontFamily="Segoe UI Symbol" FontSize="12" Foreground="#AAA" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                     <TextBlock x:Uid="Settings_DownloadedSongs" Text="Downloaded Songs" FontSize="13" Foreground="#DDD" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="StorageDownloadsCountText" x:FieldModifier="internal" Text="" FontSize="11" Foreground="#666" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="StorageDownloadsCountText" x:FieldModifier="internal" Text="" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="6,0,0,0" VerticalAlignment="Center"/>
                                 </StackPanel>
                                 <TextBlock x:Name="StorageDownloadsSizeText" x:FieldModifier="internal" Text="-- MB" FontSize="13" FontFamily="{StaticResource MontserratSemiBold}" Foreground="#FFF" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </Grid>
@@ -722,7 +632,7 @@
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <TextBlock Text="&#xE158;" FontFamily="Segoe UI Symbol" FontSize="12" Foreground="#AAA" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                     <TextBlock x:Uid="Settings_ImageCache" Text="Image Cache" FontSize="13" Foreground="#DDD" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="StorageImagesCountText" x:FieldModifier="internal" Text="" FontSize="11" Foreground="#666" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="StorageImagesCountText" x:FieldModifier="internal" Text="" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="6,0,0,0" VerticalAlignment="Center"/>
                                 </StackPanel>
                                 <TextBlock x:Name="StorageImagesSizeText" x:FieldModifier="internal" Text="-- MB" FontSize="13" FontFamily="{StaticResource MontserratSemiBold}" Foreground="#FFF" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </Grid>
@@ -732,7 +642,7 @@
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <TextBlock Text="&#xE15D;" FontFamily="Segoe UI Symbol" FontSize="12" Foreground="#AAA" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                     <TextBlock x:Uid="Settings_TempStreams" Text="Temporary Streams" FontSize="13" Foreground="#DDD" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="StorageTempCountText" x:FieldModifier="internal" Text="" FontSize="11" Foreground="#666" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="StorageTempCountText" x:FieldModifier="internal" Text="" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="6,0,0,0" VerticalAlignment="Center"/>
                                 </StackPanel>
                                 <TextBlock x:Name="StorageTempSizeText" x:FieldModifier="internal" Text="-- MB" FontSize="13" FontFamily="{StaticResource MontserratSemiBold}" Foreground="#FFF" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </Grid>
@@ -748,7 +658,7 @@
                         </StackPanel>
 
                         <!-- Smart Downloads Setting -->
-                        <Border Background="{StaticResource SurfaceCardBrush}" CornerRadius="12" Padding="14,10" Margin="0,0,0,10">
+                        <Border Background="{StaticResource SurfaceCardBrush}" Padding="14,10" Margin="0,0,0,10">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
@@ -764,7 +674,7 @@
 
                         <!-- Export All Downloads to Music Folder -->
                         <Button Click="ExportAllToMusicFolder_Click" Style="{StaticResource CategoryButtonStyle}" Margin="0,0,0,10" Height="40">
-                            <Border Background="{StaticResource SurfaceCardBrush}" CornerRadius="10">
+                            <Border Background="{StaticResource SurfaceCardBrush}">
                                 <Grid Margin="16,0">
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <TextBlock Text="&#xE188;" FontFamily="Segoe UI Symbol" FontSize="12" Foreground="#DDD" Margin="0,0,8,0" VerticalAlignment="Center"/>
@@ -776,7 +686,7 @@
 
                         <!-- Primary Action: Clean All Cache (Safe) -->
                         <Button Click="CleanAllCache_Click" Style="{StaticResource CategoryButtonStyle}" Margin="0,0,0,8" Height="44">
-                            <Border Background="{StaticResource BrandGreenBrush}" CornerRadius="12">
+                            <Border Background="{StaticResource BrandGreenBrush}">
                                 <Grid Margin="16,0">
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <TextBlock Text="&#xE107;" FontFamily="Segoe UI Symbol" FontSize="13" Foreground="Black" Margin="0,0,8,0" VerticalAlignment="Center"/>
@@ -788,7 +698,7 @@
 
                         <!-- Secondary Action 1: Clear Image Cache -->
                         <Button Click="ClearCache_Click" Style="{StaticResource CategoryButtonStyle}" Margin="0,0,0,8" Height="40">
-                            <Border Background="{StaticResource SurfaceCardBrush}" CornerRadius="10">
+                            <Border Background="{StaticResource SurfaceCardBrush}">
                                 <Grid Margin="16,0">
                                     <TextBlock x:Uid="Settings_ClearImageCache" Text="Clear Image Cache" FontFamily="{StaticResource MontserratSemiBold}" FontSize="13" Foreground="#CCC" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                                 </Grid>
@@ -797,7 +707,7 @@
 
                         <!-- Secondary Action 2: Clear Temp Streams -->
                         <Button Click="ClearTempStreams_Click" Style="{StaticResource CategoryButtonStyle}" Margin="0,0,0,8" Height="40">
-                            <Border Background="{StaticResource SurfaceCardBrush}" CornerRadius="10">
+                            <Border Background="{StaticResource SurfaceCardBrush}">
                                 <Grid Margin="16,0">
                                     <TextBlock x:Uid="Settings_ClearTempStreams" Text="Clear Temporary Streams" FontFamily="{StaticResource MontserratSemiBold}" FontSize="13" Foreground="#CCC" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                                 </Grid>
@@ -806,7 +716,7 @@
 
                         <!-- Secondary Action 3: Clear History -->
                         <Button Click="ClearRecentHistory_Click" Style="{StaticResource CategoryButtonStyle}" Margin="0,0,0,0" Height="40">
-                            <Border Background="#2A1215" CornerRadius="10">
+                            <Border Background="#2A1215">
                                 <Grid Margin="16,0">
                                     <TextBlock x:Uid="Settings_ClearHistory" Text="Clear Recent History" FontFamily="{StaticResource MontserratSemiBold}" FontSize="13" Foreground="#FF6B6B" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                                 </Grid>
@@ -819,31 +729,31 @@
 
 
                 <!-- ═══════ ABOUT ═══════ -->
-                <Border Background="{StaticResource SurfaceAltBrush}" CornerRadius="16" Margin="0,0,0,16" Padding="18,18">
+                <Border Background="{StaticResource SurfaceAltBrush}" Margin="0,0,0,16" Padding="18,18">
                     <StackPanel>
                         <StackPanel HorizontalAlignment="Center">
                             <TextBlock Text="YTMusicWP" FontSize="22" FontFamily="{StaticResource MontserratBold}" FontWeight="Bold" Foreground="{StaticResource BrandGreenBrush}" HorizontalAlignment="Center"/>
-                            <TextBlock x:Name="SettingsVersionText" x:FieldModifier="internal" x:Uid="Settings_Version" Text="Version 2.5.0" FontSize="12" Foreground="#555" HorizontalAlignment="Center" Margin="0,4,0,0"/>
-                            <TextBlock x:Uid="Settings_AboutTagline" Text="A music streaming client for Windows Phone 8.1" FontSize="12" Foreground="#444" HorizontalAlignment="Center" Margin="0,4,0,0" TextWrapping="Wrap" TextAlignment="Center"/>
+                            <TextBlock x:Name="SettingsVersionText" x:FieldModifier="internal" x:Uid="Settings_Version" Text="Version 2.5.0" FontSize="12" Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                            <TextBlock x:Uid="Settings_AboutTagline" Text="A music streaming client for Windows 10 Mobile" FontSize="12" Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center" Margin="0,4,0,0" TextWrapping="Wrap" TextAlignment="Center"/>
                             <TextBlock x:Uid="Settings_MadeWithLove" Text="Made with love" FontSize="11" Foreground="#333" HorizontalAlignment="Center" Margin="0,8,0,0"/>
                         </StackPanel>
 
                         <Rectangle Height="1" Fill="#252525" Margin="0,14,0,12"/>
 
-                        <Grid Margin="0,0,0,10">
+                        <Grid Margin="0,0,0,10" Visibility="Collapsed">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
                                 <TextBlock x:Uid="Settings_AutoCheckUpdate" Text="Auto check for updates" Foreground="White" FontSize="14" FontFamily="{StaticResource MontserratSemiBold}"/>
-                                <TextBlock x:Uid="Settings_AutoCheckUpdateDesc" Text="Check GitHub Releases on app launch" Foreground="#777" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                <TextBlock x:Uid="Settings_AutoCheckUpdateDesc" Text="Check GitHub Releases on app launch" Foreground="{StaticResource TextMutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0"/>
                             </StackPanel>
                             <ToggleSwitch x:Name="AutoCheckUpdateToggle" x:FieldModifier="internal" Grid.Column="1" IsOn="True" OnContent="" OffContent="" VerticalAlignment="Center"/>
                         </Grid>
 
-                        <Button x:Name="CheckForUpdateBtn" x:FieldModifier="internal" Click="CheckForUpdate_Click" Style="{StaticResource CategoryButtonStyle}" Height="46">
-                            <Border Background="{StaticResource SurfaceCardBrush}" CornerRadius="10">
+                        <Button Visibility="Collapsed" x:Name="CheckForUpdateBtn" x:FieldModifier="internal" Click="CheckForUpdate_Click" Style="{StaticResource CategoryButtonStyle}" Height="46">
+                            <Border Background="{StaticResource SurfaceCardBrush}">
                                 <Grid Margin="14,0">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto"/>
@@ -853,9 +763,9 @@
                                     <TextBlock Grid.Column="0" Text="&#xE117;" FontFamily="Segoe UI Symbol" FontSize="14" Foreground="{StaticResource BrandGreenBrush}" Margin="0,0,10,0" VerticalAlignment="Center"/>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock x:Uid="Settings_CheckForUpdate" Text="Check for update" FontFamily="{StaticResource MontserratSemiBold}" FontSize="13" Foreground="White"/>
-                                        <TextBlock x:Name="CheckForUpdateStatusText" x:FieldModifier="internal" Text="" FontSize="11" Foreground="#777" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock x:Name="CheckForUpdateStatusText" x:FieldModifier="internal" Text="" FontSize="11" Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
                                     </StackPanel>
-                                    <TextBlock Grid.Column="2" Text="›" FontSize="18" Foreground="#666" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                    <TextBlock Grid.Column="2" Text="›" FontSize="18" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="8,0,0,0"/>
                                 </Grid>
                             </Border>
                         </Button>

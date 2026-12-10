@@ -56,7 +56,7 @@
   </data>
   <!-- Player -->
   <data name="Player_NowPlaying.Text" xml:space="preserve">
-    <value>IN RIPRODUZIONE</value>
+    <value>In riproduzione</value>
   </data>
   <data name="Player_LyricsHint.Text" xml:space="preserve">
     <value>Scorri per vedere il testo...</value>
@@ -1227,5 +1227,14 @@ Controlla la connessione e riprova.</value>
   </data>
   <data name="Create_ListenTogetherDefault" xml:space="preserve">
     <value>Ascolta musica con gli amici in tempo reale</value>
+  </data>
+  <data name="WindowsPlayer_Player.Header" xml:space="preserve">
+    <value>Lettore</value>
+  </data>
+  <data name="WindowsPlayer_Lyrics.Header" xml:space="preserve">
+    <value>Testo</value>
+  </data>
+  <data name="WindowsPlayer_Queue.Header" xml:space="preserve">
+    <value>Coda</value>
   </data>
 </root>

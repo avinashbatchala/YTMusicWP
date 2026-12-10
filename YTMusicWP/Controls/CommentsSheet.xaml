@@ -54,7 +54,7 @@
                 <StackPanel Grid.Column="1" Margin="8,0,0,0">
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
                         <Border Background="{Binding IsCreator, Converter={StaticResource CreatorPillBrushConverter}, ConverterParameter=Background}"
-                                CornerRadius="8" Padding="5,1"
+                                Padding="5,1"
                                 Visibility="{Binding IsCreator, Converter={StaticResource BoolToVisConverter}}" Margin="0,0,4,0">
                             <TextBlock Text="{Binding Author}" FontSize="11" FontFamily="{StaticResource MontserratSemiBold}" FontWeight="SemiBold"
                                        Foreground="{Binding IsCreator, Converter={StaticResource CreatorPillBrushConverter}, ConverterParameter=Foreground}"
@@ -145,7 +145,7 @@
                         <!-- Author & timestamp row -->
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
                             <Border Background="{Binding IsCreator, Converter={StaticResource CreatorPillBrushConverter}, ConverterParameter=Background}"
-                                    CornerRadius="9" Padding="6,1"
+                                    Padding="6,1"
                                     Visibility="{Binding IsCreator, Converter={StaticResource BoolToVisConverter}}" Margin="0,0,5,0">
                                 <TextBlock Text="{Binding Author}" FontSize="12" FontFamily="{StaticResource MontserratSemiBold}" FontWeight="SemiBold"
                                            Foreground="{Binding IsCreator, Converter={StaticResource CreatorPillBrushConverter}, ConverterParameter=Foreground}"
@@ -249,7 +249,7 @@
 
         <Button Grid.Row="0" Click="Close_Click" Style="{StaticResource IconButtonStyle}" Background="Transparent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
 
-        <Border x:Name="Sheet" Grid.Row="1" Background="#1A1A1A" CornerRadius="20,20,0,0" Padding="16,10,16,12" Height="560">
+        <Border x:Name="Sheet" Grid.Row="1" Background="#1A1A1A" Padding="16,10,16,12" Height="560">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -259,7 +259,7 @@
 
                 <!-- Header -->
                 <StackPanel Grid.Row="0">
-                    <Rectangle Width="36" Height="4" Fill="#666666" RadiusX="2" RadiusY="2" Margin="0,2,0,10" HorizontalAlignment="Center"/>
+                    <Rectangle Width="36" Height="4" Fill="#666666" Margin="0,2,0,10" HorizontalAlignment="Center"/>
                     <Grid Margin="0,0,0,6">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
@@ -268,7 +268,7 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                             <TextBlock x:Uid="Comments_Title" Text="Comments" FontSize="18" FontFamily="{StaticResource MontserratBold}" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
-                            <Border x:Name="CommentsCountBadge" Background="#2B2B2B" CornerRadius="10" Padding="8,2" Margin="8,0,0,0" Visibility="Collapsed" VerticalAlignment="Center">
+                            <Border x:Name="CommentsCountBadge" Background="#2B2B2B" Padding="8,2" Margin="8,0,0,0" Visibility="Collapsed" VerticalAlignment="Center">
                                 <TextBlock x:Name="CommentsCountText" Text="" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" FontFamily="{StaticResource MontserratSemiBold}"/>
                             </Border>
                         </StackPanel>
@@ -347,7 +347,7 @@
                         <!-- Compose Bar (Signed-in with Cookie) -->
                         <StackPanel x:Name="ComposeBar" Visibility="Collapsed">
                             <!-- Active Reply Banner -->
-                            <Border x:Name="ReplyBanner" Background="#262626" CornerRadius="8" Margin="0,0,0,8" Padding="10,6" Visibility="Collapsed">
+                            <Border x:Name="ReplyBanner" Background="#262626" Margin="0,0,0,8" Padding="10,6" Visibility="Collapsed">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>

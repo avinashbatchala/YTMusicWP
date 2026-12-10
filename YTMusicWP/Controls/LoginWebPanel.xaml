@@ -26,7 +26,7 @@
         <ScrollViewer Grid.Row="1">
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24,20,24,30">
                 <!-- QR Code Card -->
-                <Border x:Name="DeviceCodeQrContainer" x:FieldModifier="internal" Background="White" CornerRadius="16" Padding="12" Width="196" Height="196" HorizontalAlignment="Center" Margin="0,0,0,16">
+                <Border x:Name="DeviceCodeQrContainer" x:FieldModifier="internal" Background="White" Padding="12" Width="196" Height="196" HorizontalAlignment="Center" Margin="0,0,0,16">
                     <Grid>
                         <Image x:Name="DeviceCodeQrImage" x:FieldModifier="internal" Stretch="Uniform" Width="172" Height="172"/>
                         <ProgressRing x:Name="DeviceCodeQrLoading" x:FieldModifier="internal" IsActive="True" Foreground="{StaticResource BrandGreenBrush}" Width="36" Height="36" HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -45,11 +45,11 @@
                 </Grid>
                 
                 <!-- URL and Code in compact card -->
-                <Border Background="{StaticResource SurfaceElevated2Brush}" CornerRadius="12" Padding="16,12" Margin="0,0,0,16">
+                <Border Background="{StaticResource SurfaceElevated2Brush}" Padding="16,12" Margin="0,0,0,16">
                     <StackPanel>
                         <TextBlock x:Uid="Login_Step1" Text="1. Go to google.com/device" Foreground="{StaticResource TextSecondaryBrush}" FontSize="13" TextAlignment="Center" Margin="0,0,0,4"/>
                         <TextBlock x:Uid="Login_Step2" Text="2. Enter this code:" Foreground="{StaticResource TextSecondaryBrush}" FontSize="13" TextAlignment="Center" Margin="0,0,0,8"/>
-                        <Border Background="{StaticResource SurfaceHighBrush}" CornerRadius="8" Padding="12,8">
+                        <Border Background="{StaticResource SurfaceHighBrush}" Padding="12,8">
                             <TextBlock x:Name="DeviceCodeText" x:FieldModifier="internal" Text="----" Foreground="{StaticResource BrandGreenBrush}" FontSize="22" FontFamily="{StaticResource MontserratBold}" FontWeight="Bold" TextAlignment="Center" CharacterSpacing="60" IsTextSelectionEnabled="True"/>
                         </Border>
                     </StackPanel>

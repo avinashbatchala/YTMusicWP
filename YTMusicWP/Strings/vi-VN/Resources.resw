@@ -56,7 +56,7 @@
   </data>
   <!-- Player -->
   <data name="Player_NowPlaying.Text" xml:space="preserve">
-    <value>ĐANG PHÁT</value>
+    <value>Đang phát</value>
   </data>
   <data name="Player_LyricsHint.Text" xml:space="preserve">
     <value>Vuốt để xem lời bài hát...</value>
@@ -1227,5 +1227,14 @@ Hãy kiểm tra kết nối rồi thử lại.</value>
   </data>
   <data name="Create_ListenTogetherDefault" xml:space="preserve">
     <value>Nghe nhạc cùng bạn bè theo thời gian thực</value>
+  </data>
+  <data name="WindowsPlayer_Player.Header" xml:space="preserve">
+    <value>Trình phát</value>
+  </data>
+  <data name="WindowsPlayer_Lyrics.Header" xml:space="preserve">
+    <value>Lời bài hát</value>
+  </data>
+  <data name="WindowsPlayer_Queue.Header" xml:space="preserve">
+    <value>Hàng đợi</value>
   </data>
 </root>
